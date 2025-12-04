@@ -1,0 +1,62 @@
+
+.sidebar {
+  width: 60px;
+  height: calc(100vh - 40px);
+  background-color: #7BB92F; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  margin: 20px;
+  border-radius: 9px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: fixed; /* ทำให้ sidebar คงที่ */
+  top: 0px; /* ให้ sidebar อยู่ห่างจากด้านบน 20px */
+  left: 0px; /* ให้ sidebar อยู่ห่างจากด้านซ้าย 20px */
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  margin: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+.icon img {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s;
+}
+
+.icon:hover {
+  background-color: #9CDD7B;
+  border-radius: 9px; 
+}
+
+.icon:hover img {
+  transform: scale(1.2);
+}
+
+.icon:hover::after {
+  content: attr(data-title);
+  position: absolute;
+  top: 50%;
+  left: 70px; 
+  transform: translateY(-50%);
+  background: #7BB92F;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.icon.active {
+  background-color: #9CDD7B; 
+  border-radius: 9px;
+}

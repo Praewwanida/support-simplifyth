@@ -1,0 +1,406 @@
+.scoringPageContainer {
+  /* ปรับ padding-left จาก 60px เป็น 80px */
+  /* padding: top right bottom left */
+  padding: 20px 20px 20px 120px; 
+  background-color: #ffffff; /* เปลี่ยนเป็นสีขาว */
+  font-family: 'Times New Roman', serif; /* กำหนด font-family ที่นี่ */
+  box-sizing: border-box; 
+  flex-grow: 1; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.pageTitle {
+  text-align: center;
+  color: #333; /* สีเทาเข้ม (เกือบดำ) */
+  margin-bottom: 30px;
+  font-size: 2em;
+  font-weight: 600;
+  font-family: 'Times New Roman', serif; /* เพิ่มบรรทัดนี้ */
+  /* background-color: #ffffff; */ /* ลบออกหรือคอมเมนต์ไว้ ถ้าไม่ต้องการพื้นหลังแยกสำหรับ title */
+  /* padding: 10px 0; */ /* Optional: Add some padding if needed */
+  /* border-radius: 8px; */ /* Optional: Add rounded corners if desired */
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); */ /* Optional: Add a subtle shadow */
+}
+
+.noCasesMessage {
+  text-align: center;
+  font-size: 1.0em;
+  color: #555; /* สีเทาเข้ม */
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.caseCard {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 35px;
+  padding: 30px;
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.caseCard:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px; /* Reduced padding slightly */
+  cursor: pointer;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.caseIdAndTypeContainer {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between Case ID and Case Type */
+}
+
+.expandButton {
+  background: none;
+  border: 1px solid #28a745; /* เปลี่ยนเป็นสีเขียว */
+  color: #28a745; /* เปลี่ยนเป็นสีเขียว */
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.expandButton:hover {
+  background-color: #28a745; /* เปลี่ยนเป็นสีเขียว */
+  color: #fff;
+}
+
+.cardContent {
+  padding: 15px;
+  /* border-top: 1px solid #eee; */ /* Removed this line */
+  background-color: #fdfdfd; /* Slightly off-white for content area */
+  /* Styles for the collapsible content area if needed, e.g., for animations */
+  /* For now, conditional rendering in React handles show/hide */
+  overflow: hidden; /* Can be useful for animations */
+  transition: max-height 0.5s ease-in-out; /* Example for CSS transition if used */
+}
+
+/* Remove or comment out the old .caseId style
+.caseId {
+  font-size: 1.6em;
+  font-weight: 700;
+  color: #333; 
+}
+*/
+
+.caseIdLabel {
+  font-size: 0.9em; /* ปรับขนาดให้เท่ากับ Value หรือขนาดที่ต้องการ */
+  font-weight: 600; 
+  color: #333; 
+  margin-right: 0.3em; 
+}
+
+.caseIdValue {
+  font-size: 0.9em; /* ปรับขนาดให้เท่ากับ Label หรือขนาดที่ต้องการ */
+  font-weight: 700;
+  color: #333; 
+}
+
+.caseType {
+  font-size: 0.9em;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #28a745; /* เปลี่ยนเป็นสีเขียว */
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.sectionTitle {
+  font-size: 0.95em; 
+  font-weight: 600;
+  color: #2c3e50; /* สีเทาเข้มเกือบดำ */
+  margin-bottom: 12px; 
+  padding-bottom: 5px; /* Keep padding for spacing, but remove border */
+  /* border-bottom: 2px solid #4CAF50; */ /* This was already commented out */
+  border-bottom: none; /* Explicitly remove any bottom border */
+  display: inline-block; 
+}
+
+.infoSection { /* New class for spacing between sections like Customer, Original, Approved */
+  margin-bottom: 20px;
+}
+
+/* New styles for explicit blocking of customer and contact info */
+.customerInfoBlock,
+.contactPointInfoBlock {
+  margin-bottom: 15px; 
+  width: 100%; 
+  clear: both; 
+}
+
+.subSectionTitle { /* Optional style for sub-headings within a section */
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+  padding-bottom: 3px;
+  /* border-bottom: 1px dashed #ccc; */
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.detailItem {
+  background-color: #f8f9fa;
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  border-left: 4px solid rgba(40, 167, 69, 0.188); /* เปลี่ยนเป็นสีเขียวอ่อน (alpha) */
+  margin-bottom: 15px; /* moved from inline style */
+}
+
+.detailLabel {
+  font-weight: 600;
+  color: #4a5568; /* สีเทาเข้ม */
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9em;
+}
+
+.detailValue {
+  color: #1a202c; /* สีดำเกือบสนิท */
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.imageGallery {
+  margin-top: 18px;
+}
+
+.imageGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.imageContainer {
+  width: 160px;
+  text-align: center;
+  background-color: #fdfdfd;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.imageContainer img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.imageContainer img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.imageDescription {
+  font-size: 0.88em;
+  color: #505050; /* สีเทาเข้ม */
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.scoringSection {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Adjusted to flex-end to make space for timestamp */
+  gap: 18px;
+  position: relative; /* For positioning timestamp if needed, or adjust layout */
+}
+
+.scoringSection label {
+  font-weight: 600;
+  color: #343a40; /* สีเทาเข้มเกือบดำ */
+  font-size: 0.9em;
+}
+
+/* Remove or comment out old .scoreSelect styles */
+/*
+.scoreSelect {
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 1em;
+  min-width: 180px;
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scoreSelect:focus {
+  border-color: #28a745; 
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25); 
+  outline: none;
+}
+*/
+
+/* New styles for star rating */
+.starRatingContainer {
+  display: flex;
+  align-items: center;
+}
+
+.star {
+  font-size: 1.8em; /* ปรับขนาดดาวตามต้องการ */
+  color: #e0e0e0; /* สีดาวเริ่มต้น (ว่าง) */
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+  margin: 0 2px; /* ระยะห่างระหว่างดาว */
+  -webkit-user-select: none; /* Safari 3+, iOS 3.2+ */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE10+ / Edge (legacy) */
+  user-select: none;         /* Standard */
+}
+
+.starFilled {
+  color: #ffc107; /* สีดาวเมื่อถูกเลือกหรือ hover (สีทอง) */
+}
+
+.starEmpty {
+  color: #e0e0e0; /* สีดาวเมื่อว่าง (เหมือนสีเริ่มต้นของ .star) */
+}
+
+/* Optional: slightly different hover color if not relying on hoveredScore state for filling */
+/* .star:hover {
+  color: #ffd761; 
+} */
+
+
+.submitScoreButton {
+  padding: 10px 22px;
+  font-size: 0.9em;
+  font-weight: 500;
+  color: #fff;
+  background-color: #28a745;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submitScoreButton:hover {
+  background-color: #218838;
+}
+.submitScoreButton:active {
+  transform: translateY(1px);
+}
+
+.submitScoreButton:disabled {
+  background-color: #aabbc4;
+  cursor: not-allowed;
+}
+
+.scoreTimestamp {
+  font-size: 0.8em;
+  color: #666;
+  margin-left: 15px; /* Add some space from the button */
+  /* Or use absolute positioning if flex layout is complex */
+  /* position: absolute; */
+  /* right: 0; */
+  /* bottom: -20px; */ /* Adjust as needed */
+}
+
+.loadingMessage,
+.errorMessage {
+  text-align: center;
+  font-size: 0.9em;
+  padding: 30px;
+  color: #dc3545; /* errorMessage ยังคงเป็นสีแดง */
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.loadingMessage {
+  color: #28a745; /* เปลี่ยนเป็นสีเขียว */
+}
+
+.previewOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050; /* Ensure it's above navbar if navbar has high z-index */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.previewImage {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+/* Error page wrapper (replaces inline styles used when `error` is present) */
+.pageErrorContainer {
+  background-color: #ffffff;
+  width: 100%;
+  min-height: calc(100vh - 0px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.pageErrorText {
+  font-size: 1.3em;
+  color: #dc3545; /* red */
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Loading overlay (replaces inline loading overlay styles) */
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.65);
+  z-index: 9999;
+  pointer-events: none; /* non-blocking by default; change to auto to block */
+}
+.loadingOverlayInner {
+  pointer-events: auto;
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}

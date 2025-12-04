@@ -1,0 +1,1159 @@
+/* โครงสร้างพื้นฐาน */
+.container {
+  background-color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  padding-left: 80px;
+}
+
+.containerBgWhite {
+  background-color: #fff;
+}
+
+.content {
+  text-align: center;
+  width: calc(100% - 80px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 40px;
+}
+
+.navbar {
+  width: 80px;
+  padding-top: 20px;
+}
+
+/* กล่องข้อมูลลูกค้าและ contact */
+.detailsContainer {
+  display: flex;
+  gap: 32px;
+  margin: 32px auto 20px auto;
+  align-items: flex-start;
+  justify-content: center; /* ให้อยู่ตรงกลางแนวนอน */
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1250px; /* ให้เท่ากับ .caseHistoryTable */
+  box-sizing: border-box;
+}
+
+.customerDetailsBox,
+.contactDetailsBox,
+.customerData,
+.contactData {
+  /* ใช้ขนาดเดียวกันทั้งสองกล่อง */
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 28px 32px;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ให้แต่ละกล่องแบ่งครึ่งแนวนอน */
+.detailsContainer > .customerData,
+.detailsContainer > .contactData,
+.detailsContainer > .customerDetailsBox,
+.detailsContainer > .contactDetailsBox {
+  width: 50%;
+  max-width: 50%;
+  min-width: 350px;
+}
+
+/* กรอบสำหรับข้อมูลบริษัท (Customer / Subcompany Details) */
+.customerData {
+  flex: 1 1 480px; /* ขยายได้ แต่ไม่เล็กกว่า 480px */
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 18px 20px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* กรอบสำหรับข้อมูล contact point */
+.contactData {
+  flex: 0 1 300px; /* คอลัมน์ขวามือ ขนาดเริ่มต้น */
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 18px 20px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* แถวเลือก Case Type */
+.caseTypeRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 32px 0 24px 0;
+  justify-content: flex-start;
+}
+
+.caseTypeLabel {
+  font-size: 1.1rem;
+  font-weight: 500;
+  min-width: 120px;
+  text-align: right;
+}
+
+.caseTypeSelect {
+  min-width: 320px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #b0bec5;
+  font-size: 1rem;
+  background: #f9f9f9;
+  transition: border 0.2s;
+}
+
+.caseTypeSelect:focus {
+  border: 1.5px solid #388e3c;
+  outline: none;
+}
+
+/* กล่องฟอร์มแต่ละเคส */
+.hwcClaimFormContainer,
+.rrClaimFormContainer,
+.rcaClaimFormContainer,
+.impClaimFormContainer {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(44, 62, 80, 0.10);
+  border: 1px solid #e0e0e0;
+  padding: 28px 32px 24px 32px;   /* เพิ่ม padding ด้านข้างให้สมดุล */
+  margin: 36px auto 32px auto;
+  width: 100%;
+  max-width: 1250px;               /* ปรับขนาดตามที่ต้องการ */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.hwcClaimFormContainer legend,
+.rrClaimFormContainer legend,
+.rcaClaimFormContainer legend,
+.impClaimFormContainer legend {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #388e3c;
+  margin-bottom: 24px;
+  text-align: center;
+  width: 100%;
+  letter-spacing: 1px;
+}
+
+/* ฟอร์ม input group */
+.hwcFormRow,
+.rrFormRow,
+.rcaFormRow,
+.impFormRow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hwcInputGroup,
+.rrInputGroup,
+.rcaInputGroup,
+.impInputGroup {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.hwcInputGroup label,
+.rrInputGroup label,
+.rcaInputGroup label,
+.impInputGroup label {
+  width: 160px;
+  min-width: 120px;
+  font-weight: bold;
+  text-align: right;
+  margin-right: 10px;
+  font-size: 1.08rem;
+}
+
+.hwcInput,
+.rrInput,
+.rcaInput,
+.impInput,
+.hwcTextarea,
+.rrTextarea,
+.rcaTextarea,
+.impTextarea,
+.hwcSelect,
+.rrSelect,
+.rcaSelect,
+.impSelect {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #f9f9f9;
+  transition: border 0.2s;
+}
+
+.hwcTextarea,
+.rrTextarea,
+.rcaTextarea,
+.impTextarea {
+  resize: none;
+  min-height: 50px;
+}
+
+/* ปุ่ม */
+.hwcUploadButton,
+.rrUploadButton,
+.rcaUploadButton,
+.impUploadButton,
+.hwcCancelButton,
+.rrCancelButton,
+.rcaCancelButton,
+.impCancelButton {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.hwcUploadButton,
+.rrUploadButton,
+.rcaUploadButton,
+.impUploadButton {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.hwcCancelButton,
+.rrCancelButton,
+.rcaCancelButton,
+.impCancelButton {
+  background-color: #f44336;
+  color: white;
+}
+
+.hwcUploadButton:hover,
+.rrUploadButton:hover,
+.rcaUploadButton:hover,
+.impUploadButton:hover,
+.hwcCancelButton:hover,
+.rrCancelButton:hover,
+.rcaCancelButton:hover,
+.impCancelButton:hover {
+  opacity: 0.9;
+}
+
+/* ปุ่ม Submit */
+.submitButton {
+  background-color: #43a047;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 36px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 32px auto 0 auto;
+  display: block;
+  transition: background 0.2s;
+}
+
+.submitButton:hover {
+  background-color: #388e3c;
+}
+
+/* ปุ่ม Submit Case ให้สวยงาม */
+.hwcOpenButton,
+.rrOpenButton,
+.rcaOpenButton,
+.impOpenButton {
+  background: linear-gradient(90deg, #43a047 0%, #388e3c 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 38px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(67, 160, 71, 0.10);
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.hwcOpenButton:hover,
+.rrOpenButton:hover,
+.rcaOpenButton:hover,
+.impOpenButton:hover {
+  background: linear-gradient(90deg, #388e3c 0%, #2e7d32 100%);
+  box-shadow: 0 4px 16px rgba(67, 160, 71, 0.18);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ปรับ input group ทั่วไป */
+.inputGroup {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin-right: 20px;
+  margin-bottom: 12px;
+}
+
+.inputGroup label {
+  width: 150px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.inputGroup input,
+.inputGroup textarea,
+.inputGroup select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  background: #f9f9f9;
+}
+
+/* Error input */
+.errorInput {
+  border: 1px solid red !important;
+  background-color: #ffe6e6;
+}
+
+/* รูปภาพ */
+.hwcImageIcon,
+.uploadedImageIcon {
+  max-width: 220px;
+  max-height: 180px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 18px auto 0 auto;
+}
+
+.uploadIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ตารางประวัติ Case */
+.caseHistoryContainer {
+  margin: 32px 0;
+  width: 100%;
+  max-width: 1250px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-x: auto;
+}
+
+.caseHistoryTable {
+  width: 100%;
+  max-width: 1250px;
+  margin-left: auto;
+  margin-right: auto;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.07);
+  font-size: 1rem;
+}
+
+.caseHistoryTable th,
+.caseHistoryTable td {
+  border: 1px solid #e0e0e0;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.caseHistoryTable th {
+  background: #f5f5f5;
+  color: #388e3c;
+  font-weight: bold;
+}
+
+.caseHistoryTable tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.caseHistoryTable tr:hover {
+  background: #e8f5e9;
+}
+
+/* ปุ่ม Transfer และ Details ใน Case History Table */
+.caseHistoryTable td {
+  vertical-align: middle;
+}
+
+.actionsCell {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.transferButton {
+  background-color: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 18px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background 0.2s;
+  outline: none;
+}
+
+.transferButton:hover {
+  background-color: #1565c0;
+}
+
+.detailsButton {
+  background-color: #e0e0e0;
+  color: #222;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background 0.2s;
+  outline: none;
+}
+
+.detailsButton:hover {
+  background-color: #bdbdbd;
+}
+
+.caseHistoryTable select {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #b0bec5;
+  font-size: 0.98rem;
+  background: #f9f9f9;
+  margin-right: 4px;
+  outline: none;
+  min-width: 120px;
+}
+
+.caseHistoryTable select:focus {
+  border: 1.5px solid #1976d2;
+}
+
+/* ฟอนต์หลักให้เป็น Times New Roman */
+.container,
+.content,
+.customerData,
+.contactData,
+.caseTypeRow,
+.caseTypeLabel,
+.caseTypeSelect,
+.hwcClaimFormContainer,
+.rrClaimFormContainer,
+.rcaClaimFormContainer,
+.impClaimFormContainer,
+.hwcFormRow,
+.rrFormRow,
+.rcaFormRow,
+.impFormRow,
+.hwcInputGroup,
+.rrInputGroup,
+.rcaInputGroup,
+.impInputGroup,
+.hwcInput,
+.rrInput,
+.rcaInput,
+.impInput,
+.hwcTextarea,
+.rrTextarea,
+.rcaTextarea,
+.impTextarea,
+.hwcSelect,
+.rrSelect,
+.rcaSelect,
+.impSelect,
+.inputGroup,
+.inputGroup label,
+.inputGroup input,
+.inputGroup textarea,
+.inputGroup select,
+.caseHistoryTable,
+.caseHistoryTable th,
+.caseHistoryTable td,
+.reviewModal,
+.reviewContent,
+.reviewContent h2,
+.reviewFields,
+.reviewField,
+.reviewField strong,
+.reviewButtons button {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #222;
+  letter-spacing: 0.01em;
+}
+
+/* ปรับหัวข้อหลักให้โดดเด่น */
+.caseHistoryTitle,
+.hwcClaimFormContainer legend,
+.rrClaimFormContainer legend,
+.rcaClaimFormContainer legend,
+.impClaimFormContainer legend,
+.customerData h3,
+.contactData h3,
+.reviewContent h2 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #388e3c;
+  letter-spacing: 0.5px;
+}
+
+/* ปรับ label ใน input group ให้เหมือนกัน */
+.hwcInputGroup label,
+.rrInputGroup label,
+.rcaInputGroup label,
+.impInputGroup label,
+.inputGroup label {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #222;
+}
+
+/* ปรับปุ่มให้ฟอนต์เหมือนกัน */
+.hwcOpenButton,
+.rrOpenButton,
+.rcaOpenButton,
+.impOpenButton,
+.submitButton,
+.reviewButtons button {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .detailsContainer {
+    flex-direction: column;
+    gap: 16px;
+    max-width: 100%;
+  }
+  .customerData,
+  .contactData {
+    min-width: unset;
+    width: 100%;
+    max-width: 100%;
+  }
+  .caseHistoryContainer,
+  .caseHistoryTable {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .hwcClaimFormContainer,
+  .rrClaimFormContainer,
+  .rcaClaimFormContainer,
+  .impClaimFormContainer {
+    padding: 16px 4px;
+    max-width: 100%;
+  }
+  .hwcInputGroup label,
+  .rrInputGroup label,
+  .rcaInputGroup label,
+  .impInputGroup label {
+    width: 100px;
+    min-width: 80px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-left: 0;
+  }
+  .content {
+    width: 100%;
+    padding: 0 4px;
+  }
+  .customerData,
+  .contactData {
+    padding: 14px 6px;
+  }
+  .hwcClaimFormContainer,
+  .rrClaimFormContainer,
+  .rcaClaimFormContainer,
+  .impClaimFormContainer {
+    padding: 10px 2px;
+  }
+  .caseTypeSelect {
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+/* ปรับกล่องข้อมูลลูกค้าและ contact ให้กว้างเท่าตาราง (เต็มความกว้าง) และอยู่ตรงกลาง */
+.detailsContainer {
+  display: flex;
+  gap: 32px;
+  margin: 32px auto 20px auto;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1250px; /* ให้เท่ากับ .caseHistoryTable */
+  box-sizing: border-box;
+}
+
+/* ให้กล่องแต่ละใบแบ่งครึ่ง (2 กล่อง) */
+.customerDetailsBox,
+.contactDetailsBox,
+.customerData,
+.contactData {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 28px 32px;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Responsive: บนจอเล็กให้เรียงแนวตั้งและขนาดเต็ม */
+@media (max-width: 1100px) {
+  .detailsContainer {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 98vw;
+  }
+  .customerDetailsBox,
+  .contactDetailsBox,
+  .customerData,
+  .contactData {
+    width: 98vw;
+    max-width: 98vw;
+    min-width: unset;
+    padding: 18px 8px;
+  }
+}
+
+/* ปรับปรุงสไตล์สำหรับกรอบข้อมูลลูกค้าและ contact */
+.customerDetailsBox,
+.contactDetailsBox {
+  flex: 1;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 28px 32px;
+  background: #fff;
+  min-width: 600px;
+  max-width: 600px;
+  width: 600px;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 100%;
+}
+
+/* หัวข้อข้างในกรอบให้โดดเด่น (ให้อยู่ตรงกลางกรอบ) */
+.customerData h3,
+.contactData h3 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  color: #222;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  display: block;
+  text-align: center; /* ให้อยู่ตรงกลางกรอบ */
+  width: 100%;
+}
+
+/* ข้อความรายละเอียด */
+.customerData p,
+.contactData p {
+  margin: 6px 0;
+  color: #333;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.customerData p strong,
+.contactData p strong {
+  min-width: 160px; /* เพิ่มความกว้าง label ให้ : ตรงกันทุกบรรทัด */
+  max-width: 160px;
+  display: inline-block;
+  font-weight: bold;
+  text-align: left;
+  position: relative;
+  padding-right: 0.5em;
+}
+
+.customerData p strong::after,
+.contactData p strong::after {
+  content: ":";
+  position: absolute;
+  right: 0;
+  margin-left: 0.2em;
+  margin-right: 0.5em;
+  font-weight: normal;
+}
+
+/* เล็กน้อยของ hover effect เพื่อให้กรอบมีชีวิต */
+.customerData:hover,
+.contactData:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+}
+
+/* ตารางประวัติ Case */
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px #eee;
+  border-radius: 8px;
+  table-layout: fixed; /* ให้แต่ละ column มีขนาดตามที่กำหนด */
+}
+
+.historyTable th, .historyTable td {
+  padding: 8px 8px;
+  border-bottom: 1px solid #eaeaea;
+  text-align: left;
+  word-break: break-word;
+  font-size: 15px;
+  /* กำหนดความกว้างแต่ละ column ด้วย nth-child */
+}
+
+.historyTable th:nth-child(1), .historyTable td:nth-child(1) { /* CASE ID */
+  width: 16%;
+  min-width: 110px;
+  max-width: 180px;
+}
+.historyTable th:nth-child(2), .historyTable td:nth-child(2) { /* COMPANY */
+  width: 13%;
+  min-width: 90px;
+  max-width: 140px;
+}
+.historyTable th:nth-child(3), .historyTable td:nth-child(3) { /* SUBJECT */
+  width: 15%;
+  min-width: 90px;
+  max-width: 150px;
+}
+.historyTable th:nth-child(4), .historyTable td:nth-child(4) { /* TYPE CASE */
+  width: 10%;
+  min-width: 70px;
+  max-width: 100px;
+}
+.historyTable th:nth-child(5), .historyTable td:nth-child(5) { /* STATUS */
+  width: 8%;
+  min-width: 60px;
+  max-width: 90px;
+}
+.historyTable th:nth-child(6), .historyTable td:nth-child(6) { /* OPEN DATE */
+  width: 10%;
+  min-width: 80px;
+  max-width: 110px;
+}
+.historyTable th:nth-child(7), .historyTable td:nth-child(7) { /* DAYS */
+  width: 6%;
+  min-width: 40px;
+  max-width: 60px;
+}
+.historyTable th:nth-child(8), .historyTable td:nth-child(8) { /* ENGINEER */
+  width: 13%;
+  min-width: 110px;
+  max-width: 160px;
+}
+.historyTable th:nth-child(9), .historyTable td:nth-child(9) { /* ACTIONS */
+  width: 9%;
+  min-width: 90px;
+  max-width: 120px;
+}
+
+/* Responsive: ลดขนาด font และ padding บนจอเล็ก */
+@media (max-width: 900px) {
+  .historyTable th, .historyTable td {
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 700px) {
+  .historyTable th, .historyTable td {
+    font-size: 12px;
+    padding: 4px 2px;
+  }
+  .historyTable td select.transferEngineerSelect,
+  .historyTable td .transferButtonStyled {
+    font-size: 12px;
+    min-width: 70px;
+    max-width: 120px;
+    padding: 5px 6px;
+  }
+}
+
+/* ปรับตารางให้ดูเรียบร้อย สวยงาม และ align ปุ่ม/Dropdown กลางแนวตั้ง */
+.caseHistorySection {
+  margin-top: 32px;
+}
+
+.caseHistoryTitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #2d3a4a;
+  letter-spacing: 1px;
+  text-align: center; /* เปลี่ยนจาก left เป็น center */
+}
+
+.tableSection {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.historyTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 0;
+  background: #fff;
+  box-shadow: 0 2px 8px #eee;
+  border-radius: 12px;
+  table-layout: fixed;
+  overflow: hidden;
+}
+
+.historyTable th, .historyTable td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eaeaea;
+  text-align: left;
+  word-break: break-word;
+  font-size: 15px;
+  background: #fff;
+  vertical-align: middle;
+}
+
+.historyTable th {
+  background: #f5f5f5;
+  color: #388e3c;
+  font-weight: bold;
+  border-top: 1px solid #eaeaea;
+  border-bottom: 2px solid #e0e0e0;
+  letter-spacing: 0.5px;
+}
+
+.historyTable tr:last-child td {
+  border-bottom: none;
+}
+
+.historyTable tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.historyTable tr:hover td {
+  background: #e8f5e9;
+  transition: background 0.15s;
+}
+
+/* กำหนดขนาด column ให้เหมาะสม */
+.historyTable th:nth-child(1), .historyTable td:nth-child(1) { width: 16%; min-width: 110px; max-width: 180px; }
+.historyTable th:nth-child(2), .historyTable td:nth-child(2) { width: 13%; min-width: 90px; max-width: 140px; }
+.historyTable th:nth-child(3), .historyTable td:nth-child(3) { width: 15%; min-width: 90px; max-width: 150px; }
+.historyTable th:nth-child(4), .historyTable td:nth-child(4) { width: 10%; min-width: 70px; max-width: 100px; }
+.historyTable th:nth-child(5), .historyTable td:nth-child(5) { width: 8%; min-width: 60px; max-width: 90px; }
+.historyTable th:nth-child(6), .historyTable td:nth-child(6) { width: 10%; min-width: 80px; max-width: 110px; }
+.historyTable th:nth-child(7), .historyTable td:nth-child(7) { width: 6%; min-width: 40px; max-width: 60px; }
+.historyTable th:nth-child(8), .historyTable td:nth-child(8) { width: 13%; min-width: 110px; max-width: 160px; }
+.historyTable th:nth-child(9), .historyTable td:nth-child(9) { width: 9%; min-width: 90px; max-width: 120px; }
+
+/* ENGINEER dropdown & ACTIONS ปุ่ม จัดกลางแนวตั้งและขนาดพอดี */
+.historyTable td select.transferEngineerSelect {
+  width: 100%;
+  min-width: 110px;
+  max-width: 180px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  border: 1px solid #bdbdbd;
+  font-size: 1rem;
+  background: #f9f9f9;
+  margin: 0;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.historyTable td .transferButtonStyled {
+  background: linear-gradient(90deg, #4CAF50 0%, #43A047 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;         /* ลด padding */
+  font-size: 0.96rem;        /* ลดขนาด font */
+  font-weight: 400;          /* ไม่ต้องตัวหนา */
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.08);
+  min-width: 70px;
+  letter-spacing: 0.2px;
+  margin: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.historyTable td .transferButtonStyled:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+.historyTable td .transferButtonStyled:hover:not(:disabled),
+.historyTable td .transferButtonStyled:focus:not(:disabled) {
+  background: linear-gradient(90deg, #388E3C 0%, #2E7D32 100%);
+  box-shadow: 0 4px 16px rgba(76, 175, 80, 0.16);
+}
+
+.actionsCell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+/* No history cell */
+.noHistoryCell {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+  background: #fafafa;
+  padding: 18px 0;
+}
+
+/* Popup Review Modal */
+.reviewModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background: rgba(0,0,0,0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviewContent {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+  padding: 40px 48px 32px 48px;
+  width: 700px; /* ขยาย popup */
+  max-width: 95vw;
+  padding: 32px 48px; /* เพิ่ม padding ให้ดูใหญ่ขึ้น */
+  min-height: 160px;
+  max-height: 92vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reviewContent h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 1.35rem;
+  color: #388e3c;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.reviewFields {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.reviewField {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  color: #222;
+}
+
+.reviewField strong {
+  min-width: 140px;
+  display: inline-block;
+  font-weight: bold;
+  text-align: left;
+  margin-right: 0.5em;
+}
+
+.reviewButtons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.reviewButtons button {
+  background: linear-gradient(90deg, #43a047 0%, #388e3c 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+  box-shadow: 0 2px 8px rgba(67, 160, 71, 0.10);
+  min-width: 120px;
+  padding: 8px 0;
+  font-size: 1rem;
+  border-radius: 6px;
+  margin: 0 8px;
+}
+
+.reviewButtons button:hover {
+  background: linear-gradient(90deg, #388e3c 0%, #2e7d32 100%);
+  box-shadow: 0 4px 16px rgba(67, 160, 71, 0.18);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ปุ่มใน popup review: คนละสี */
+.reviewButtons button:first-child {
+  background: linear-gradient(90deg, #388e3c 0%, #43a047 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(67, 160, 71, 0.10);
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+}
+
+.reviewButtons button:first-child:hover {
+  background: linear-gradient(90deg, #2e7d32 0%, #388e3c 100%);
+  box-shadow: 0 4px 16px rgba(67, 160, 71, 0.18);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.reviewButtons button:last-child {
+  background: linear-gradient(90deg, #e53935 0%, #f44336 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(244, 67, 54, 0.10);
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+}
+
+.reviewButtons button:last-child:hover {
+  background: linear-gradient(90deg, #b71c1c 0%, #e53935 100%);
+  box-shadow: 0 4px 16px rgba(244, 67, 54, 0.18);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+/* ปรับ font และสไตล์ตารางประวัติเคส (Case History) ให้ใช้ Times New Roman และขยายความกว้างตาราง */
+.container,
+.content,
+.caseHistorySection,
+.caseHistoryTitle {
+  font-family: "Times New Roman", serif;
+}
+
+/* History table sizing */
+.historyTable,
+.historyTable thead,
+.historyTable tbody {
+  width: 98%;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.historyTable th,
+.historyTable td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #eaeaea;
+  text-align: left;
+}
+
+.historyTable th {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* Transfer select/button compact spacing */
+.transferEngineerSelect {
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+}
+
+.transferButtonStyled {
+  font-family: "Times New Roman", serif;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .historyTable { font-size: 14px; }
+  .historyTable th, .historyTable td { padding: 8px 6px; }
+}

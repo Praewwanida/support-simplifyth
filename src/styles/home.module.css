@@ -1,0 +1,699 @@
+/* ปรับแต่งพื้นหลัง */
+.container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff; /* เปลี่ยนเป็นพื้นหลัง Gradient */
+    min-height: 100vh;
+}
+
+.main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 55px; /* เพิ่ม padding ทางซ้าย */
+    padding-top: 30px; /* เพิ่มระยะห่างจากด้านบน */
+}
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.cardContainer {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-top: 20px; /* เพิ่ม padding ด้านบนเพื่อไม่ให้การ์ดทับกราฟ */
+}
+
+.card {
+    flex: 1;
+    border-radius: 8px;
+    padding: 20px;
+    color: #fff; /* เปลี่ยนสีตัวอักษรเป็นสีขาว */
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cardOpen {
+    background-color: #4caf50; /* สีเขียว */
+}
+
+.cardReopen {
+    background-color: #ff9800; /* สีส้ม */
+}
+
+.cardClosed {
+    background-color: #f44336; /* สีแดง */
+}
+
+.cardTotal {
+    background-color: #2196F3; /* สีน้ำเงิน */
+    color: #fff; /* สีตัวอักษรขาว */
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.chartContainer h2 {
+    text-align: center; /* จัดข้อความให้อยู่ตรงกลาง */
+  }
+
+.card p {
+    font-size: 36px;
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ปรับการจัดวางกราฟแบบสองคอลัมน์ */
+.graphContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.chartContainer {
+    flex: 1;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 48%; /* กำหนดให้ครึ่งหนึ่งของหน้าจอ */
+    height: 385px; /* กำหนดขนาดความสูงของกราฟ */
+    display: flex; /* Added for centering title and dropdown */
+    flex-direction: column; /* Stack title/dropdown and canvas vertically */
+    align-items: center; /* Center items horizontally */
+}
+
+.chartContainer h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1rem; /* Space below title */
+    font-size: 1.3rem;
+    color: #333;
+}
+
+.canvasWrapper {
+    position: relative;
+    width: 100%;
+    height: 300px; /* Adjust height as needed */
+}
+
+/* เพิ่มขนาดและจัดการระยะห่างของ dropdown */
+.dropdownContainer {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 1rem; /* Space below dropdown */
+    display: flex; /* Added for centering select element */
+    justify-content: center; /* Center select element horizontally */
+    width: 100%; /* Ensure dropdown container takes full width for centering */
+}
+
+.dropdownContainer select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 600px; /* กำหนดขนาดความกว้าง */
+    max-width: 600px; /* กำหนดขนาดความกว้างสูงสุด */
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    min-width: 200px; /* Adjust as needed */
+}
+
+.cardWeekly {
+    background-color: #ffdada; /* สีฟ้า */
+    color: #fff;
+}
+
+.cardMonthly {
+    background-color: #ffdada; /* สีม่วง */
+    color: #fff;
+}
+
+.chartRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px; /* เพิ่มช่องว่างระหว่างกราฟ */
+    margin-bottom: 30px; /* เพิ่มระยะห่างระหว่างกราฟและการ์ด */
+}
+
+.canvasWrapper {
+    height: 300px; /* ปรับขนาดความสูงของกราฟ */
+    margin: 0 auto;
+}
+/* ปรับขนาดและจัดการระยะห่างของ dropdown */
+.customDropdownContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px; /* เพิ่มช่องว่างระหว่าง dropdown */
+}
+
+.customDropdown {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    background-color: #f9f9f9;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    width: 250px; /* กำหนดความกว้างให้ dropdown */
+}
+
+.customDropdown:focus, .customDropdown:hover {
+    border-color: #4caf50; /* เปลี่ยนสีเมื่อ hover หรือ focus */
+}
+
+.filterButton {
+    padding: 10px 20px;
+    border-radius: 6px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.filterButton:hover {
+    background-color: #45a049; /* เปลี่ยนสีปุ่มเมื่อ hover */
+}
+
+.filterButton:focus {
+    outline: none;
+    background-color: #3e8e41; /* เปลี่ยนสีปุ่มเมื่อ focus */
+}
+
+.tableContainer {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tableContainer table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableContainer th, .tableContainer td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tableContainer th {
+    background-color: #f4f4f4;
+}
+
+.tableContainer tr:hover {
+    background-color: #f1f1f1;
+}
+
+.noteIcon {
+  display: inline-block;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 1.3em;
+  vertical-align: middle;
+  transition: color 0.2s;
+}
+.noteIcon[data-has-note="true"] {
+  color: #7BB92F;
+}
+
+.detailBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalInner {
+  border-radius: 12px;
+  background: #fff;
+  padding: 24px;
+  width: 900px;
+  max-width: 90%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: relative;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.modalCloseBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.noteTextarea {
+  width: 100%;
+  height: 100px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 15px;
+  margin-bottom: 8px;
+  resize: vertical;
+}
+
+.noteSaveBtn {
+  background: #7BB92F;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.noteSaveBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.adminMsg {
+  margin-top: 16px;
+  color: green;
+  font-weight: 500;
+}
+
+.modalDetailContent {
+  font-size: 14px;
+}
+
+.modalSectionTitle {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.modalRow {
+  margin-bottom: 12px;
+}
+
+.modalLabel {
+  font-weight: bold;
+}
+
+.modalError {
+  color: red;
+}
+
+.noteLabel {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.noteText {
+  margin-bottom: 8px;
+  color: #444;
+}
+
+/* เพิ่ม class สำหรับ modal image section, grid, card, image, description */
+.modalImageSection {
+  margin-bottom: 18px;
+}
+
+.modalImageSectionTitle {
+  font-weight: 500;
+  color: #388e3c;
+  margin-bottom: 6px;
+}
+
+.modalImageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  justify-items: center;
+}
+
+.modalImageCard {
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1.5px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  width: 160px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.modalImage {
+  border-radius: 10px;
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: cover;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.modalImageDesc {
+  font-size: 13px;
+  color: #444;
+  margin-top: 4px;
+  word-break: break-word;
+  min-height: 24px;
+  font-weight: 500;
+}
+
+/* helpers for moved inline styles */
+.cardValue {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: inherit;
+  line-height: 1;
+}
+
+.cardLabel {
+  font-size: 14px;
+  color: rgba(255,255,255,0.95);
+}
+
+.section {
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.rowClickable {
+  cursor: pointer;
+}
+
+.rowClickable:hover {
+  background-color: #fafafa;
+}
+
+/* error text moved from inline style */
+.errorText {
+  color: #e74c3c; /* red */
+}
+
+/* ensure table cell spacing matches previous inline paddings */
+.tableContainer th, .tableContainer td {
+  padding: 12px;
+  text-align: left;
+}
+
+/* Case Details / shared utilities */
+.pageTitle {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  margin: 8px 0 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.loadingContent { pointer-events: none; }
+.loadingBox {
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* small, compact card used for Customer/Contact blocks */
+.cardContainer {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+  margin-bottom: 18px;
+}
+.card {
+  flex: 1;
+  padding: 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+  min-width: 220px;
+}
+.cardLabel { font-size: 0.95rem; font-weight:700; color:#234; margin-bottom:8px; }
+.cardValue { font-size:1rem; color:#333; }
+
+/* detail rows inside cards */
+.detailRow { display:flex; gap:12px; margin:6px 0; align-items:flex-start; }
+.detailLabel { min-width:140px; color:#666; font-size:0.92rem; }
+.detailValue { color:#222; font-size:0.95rem; word-break:break-word; }
+
+/* page sections and form */
+.section { background: transparent; margin-top: 12px; }
+.input { width: 100%; padding: 8px 10px; border-radius:6px; border:1px solid #ddd; font-size:0.95rem; box-sizing:border-box; }
+.autoExpandTextarea { min-height:40px; max-height:320px; resize:vertical; }
+
+/* image gallery */
+.imageGrid { display:flex; gap:10px; flex-wrap:wrap; }
+.imageItemRelative { position:relative; width:120px; }
+.imageThumbnail { width:100%; height:80px; object-fit:cover; border-radius:8px; cursor:pointer; }
+.removeImageButton { position:absolute; top:4px; right:4px; background:rgba(0,0,0,0.6); color:#fff; border:none; border-radius:50%; width:22px; height:22px; cursor:pointer; }
+.imageCaption { font-size:12px; color:#666; text-align:center; margin-top:6px; }
+
+/* popup / modal */
+.popupOverlay { position:fixed; inset:0; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; z-index:9999; }
+.popupContent { background:#fff; width:920px; max-width:94%; border-radius:10px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,0.12); }
+.popupCloseBtn { position:absolute; top:8px; right:12px; background:none; border:none; font-size:20px; cursor:pointer; }
+.popupBody { display:flex; gap:18px; }
+.popupPreview { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; }
+.popupForm { flex:1; padding:6px; }
+
+/* preview modal */
+.previewOverlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:10000; }
+.previewContainer { background:#fff; padding:10px; border-radius:10px; max-width:92%; max-height:92%; overflow:auto; }
+.previewImage { max-width:100%; max-height:80vh; display:block; margin:0 auto; border-radius:8px; }
+.previewCloseBtn { position:absolute; top:10px; right:10px; background:none; border:none; font-size:22px; cursor:pointer; }
+
+/* buttons */
+.buttonGroup { display:flex; gap:12px; margin-top:12px; }
+.saveButton, .filterButton {
+  background:#4caf50; color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600;
+}
+.submitButton {
+  background:#1976d2; color:#fff; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700;
+}
+
+/* small helpers */
+.hiddenFileInput { display:none; }
+
+/* keep bottom spacing consistent */
+.detailsContainer { margin-top: 10px; }
+/* spacing helper for an adjacent card (replaces inline marginLeft) */
+.cardAside {
+  margin-left: 16px;
+}
+
+/* placeholder message inside upload popup */
+.popupPlaceholder {
+  padding: 28px;
+  color: #666;
+  text-align: center;
+  border: 1px dashed #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+/* Global styles moved to src/styles/globals.css to avoid CSS Modules purity errors */
+/* ensure the main container is solid white (module-local rule kept) */
+.container {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+/* status badge (inline) */
+.statusBadge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #111;
+  background: transparent;
+  border: 2px solid transparent;
+  min-width: 78px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* colored borders per canonical token */
+.status_open {
+  border-color: #2ecc71; /* green */
+  background: rgba(46,204,113,0.06);
+  color: #116530;
+}
+.status_pending {
+  border-color: #f39c12; /* orange */
+  background: rgba(243,156,18,0.06);
+  color: #7a4b0b;
+}
+.status_closed {
+  border-color: #e74c3c; /* red */
+  background: rgba(231,76,60,0.06);
+  color: #6d1b12;
+}
+.status_reopen {
+  border-color: #9b59b6; /* purple */
+  background: rgba(155,89,182,0.06);
+  color: #4a1850;
+}
+.status_approving {
+  border-color: #3498db; /* blue */
+  background: rgba(52,152,219,0.06);
+  color: #05395e;
+}
+.status_unknown {
+  border-color: #bdbdbd; /* gray */
+  background: rgba(189,189,189,0.03);
+  color: #333;
+}
+
+/* Dashboard stat card colored borders (one color per status) */
+.card.cardOpen {
+  border: 3px solid #4caf50 !important; /* green */
+  background: #fff !important;
+}
+.card.cardReopen {
+  border: 3px solid #f39c12 !important; /* orange */
+  background: #fff !important;
+}
+.card.cardClosed {
+  border: 3px solid #e74c3c !important; /* red */
+  background: #fff !important;
+}
+.card.cardTotal {
+  border: 3px solid #2196F3 !important; /* blue */
+  background: #fff !important;
+}
+
+/* adjust inner text contrast if needed */
+.card.cardOpen .cardValue,
+.card.cardReopen .cardValue,
+.card.cardClosed .cardValue,
+.card.cardTotal .cardValue {
+  color: #222 !important;
+}
+
+/* Filters row: compact responsive layout */
+.filtersContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  margin: 12px 0 18px;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(16,24,40,0.04);
+  border: 1px solid #eef6ee;
+}
+
+/* each filter group (label + select) */
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  max-width: 320px;
+  flex: 1 1 200px;
+  gap: 6px;
+}
+
+/* label for the select */
+.filterLabel {
+  font-size: 0.85rem;
+  color: #234;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* shared select styling (consistent with customDropdown but tuned for filters) */
+.filterSelect {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #dfeee0;
+  background: #fff;
+  font-size: 0.95rem;
+  color: #222;
+  box-sizing: border-box;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.filterSelect:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 6px 18px rgba(26,162,81,0.06);
+}
+
+/* container for filter actions (reset button) */
+.filterActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ensure existing .filterButton looks good inside filtersContainer */
+.filterButton {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.filterButton:hover { background: #3ea24a; }
+
+/* Responsive: stack filters on narrow screens */
+@media (max-width: 880px) {
+  .filtersContainer { padding: 10px; gap: 8px; }
+  .filterGroup { min-width: 120px; flex: 1 1 100%; }
+  .filterActions { width: 100%; justify-content: flex-end; }
+}

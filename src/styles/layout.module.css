@@ -1,0 +1,2762 @@
+/* NOTE: All global CSS variables and base html/body rules were moved to src/styles/globals.css
+   Keep layout.module.css as a CSS Module (no top-level :root or :global(:root) blocks). */
+
+/* Container และ Layout */
+.container {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  background-color: white;
+  min-height: 100vh; /* allow content to grow beyond viewport when needed but keep full-screen baseline */
+}
+
+.Navbar,
+.navbar,
+.sideNav,
+.sidebar,
+.leftSidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 100vh;
+  background-color: #3b5998;
+  z-index: 9999; /* ALWAYS above header/search */
+  box-shadow: 0 0 0 rgba(0,0,0,0); /* keep layout stable */
+}
+
+.main {
+  margin-left: 60px; /* space for fixed sidebar */
+  padding: 20px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  min-height: calc(100vh - 60px);
+  height: auto; /* allow natural growth */
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 15px 25px;
+  /* เดิมมี padding-left:60px เพื่อเว้นที่ให้ navbar แต่เราจะวาง search absolute */
+  padding-left: 0;
+  background-color: white;
+  z-index: 1000; 
+  border-bottom: 0px solid #ddd;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 60px;
+  box-sizing: border-box;
+
+  /* ทำเป็น relative เพื่อให้ .searchContainer absolute อยู่ภายใน header */
+  position: relative;
+}
+
+/* Search container: วางกึ่งกลางของพื้นที่ที่เหลือ (viewport - 60px) */
+.searchContainer {
+  position: absolute;
+  /* คำนวณตำแหน่งกึ่งกลางของพื้นที่ที่เหลือจาก navbar (left 60px) */
+  left: calc(50% + 30px); /* 50% ของ viewport แล้วเลื่อนขวาอีกครึ่งความกว้างของ navbar (60/2) */
+  top: 50%;
+  transform: translate(-50%, -50%); /* กึ่งกลางแนวนอนและแนวตั้งภายใน header */
+  display: flex;
+  align-items: center;
+  background-color: #f5f5f5;
+  border-radius: 25px;
+  padding: 4px 10px;
+  flex: 0 0 auto;
+  max-width: 700px; /* ปรับขนาดสูงสุดของกล่อง search */
+  width: clamp(280px, 60vw, 700px); /* responsive clamp */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  z-index: 900; /* ต่ำกว่า .Navbar (ซึ่งมี z-index สูงกว่า) */
+}
+
+/* ให้ปุ่มและปุ่มขวาอยู่ด้านบนของ header flow (ไม่ถูก absolute search บดบัง) */
+.headerButtons {
+  margin-left: auto;
+  z-index: 1001;
+  position: relative;
+}
+
+/* Prevent any child inside header from accidentally raising above navbar */
+.header * {
+  z-index: inherit;
+}
+
+.menuButton,
+.searchButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  outline: none;
+}
+
+.headerButtons {
+  display: flex;
+  align-items: center;
+}
+
+.addButton,
+.nextButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 15px;
+  font-size: 14px;
+}
+
+.addButton img,
+.menuButton img,
+.searchButton img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Center Content */
+.centerContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  margin-top: 80px; /* header height (60) + small gap */
+  width: 100%;
+  height: auto;
+  min-height: calc(100vh - 160px);
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+.customerListContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  border: 0px solid #ddd;
+  background-color: #ffffff;
+  /* Constrain main content column so cards never overflow viewport */
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+/* Defensive: prevent whole page horizontal overflow (keeps scrollbar but no sideways shift) */
+.container,
+.main {
+  overflow-x: hidden; /* prevents children from forcing horizontal scroll */
+  box-sizing: border-box;
+}
+
+/* Allow flex/grid children to shrink instead of forcing overflow */
+.companyItem,
+.customerItem,
+.subCompaniesContainer,
+.subCompanyBox,
+.contactPointsWrapper,
+.contactPointsScroller,
+.contactPointCard {
+  min-width: 0; /* critical so flex items can shrink on narrow viewports */
+  box-sizing: border-box;
+}
+
+/* Responsive grid for sub-companies so cards wrap and never push beyond viewport */
+/* REPLACED: use vertical stacking of subcompanies (full-width rows) to match requested layout */
+.subCompaniesContainer {
+  /* previous grid removed to force each subcompany to be a full-width row */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 0;
+}
+
+/* SubCompany visual box: make each customerItem look like the outlined rounded box in the mock */
+.customerItem {
+  display: block;                /* block so each is full width */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 2px solid #000;       /* bold outline similar to sketch */
+  border-radius: 14px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  transition: box-shadow 0.12s ease, transform 0.06s ease;
+}
+
+/* Remove bold/outlined frames from customer cards and details boxes */
+.customerItem {
+  border: none !important; /* remove visible border */
+  box-shadow: none !important; /* ensure no outline shadow remains */
+  /* keep padding / border-radius as-is for spacing */
+}
+
+/* detailsContainer used in multiple places — remove its border/frame */
+.detailsContainer {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* also remove any other strong outlines applied earlier (defensive overrides) */
+.customerItem,
+.detailsContainer,
+.subCompanyItem,
+.customerDetailItem {
+  border: none !important;
+}
+
+/* Keep header row compact with name on left and actions on the right */
+.customerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Make subCompany name area truncate but allow a short detail on a new line */
+.subCompanyBox {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-weight: 700;
+  color: #222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 0;
+}
+
+/* enlarged details area inside an expanded subcompany — visually a rounded container */
+.detailsContainer {
+  margin-top: 12px;
+  border: 2px solid #000; /* match outer boxes with stronger outline */
+  border-radius: 18px;
+  padding: 18px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+/* contactPointsContainer wrapper — center the row of contact cards inside the rounded details box */
+.contactPointsContainer {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: center; /* center the row of contact cards */
+  box-sizing: border-box;
+}
+
+/* The inner wrapper/scroller shows contact points in a single horizontal row when possible */
+.contactPointsWrapper {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 6px;
+}
+
+/* A horizontally scrollable row of cards (but will center and wrap responsively) */
+.contactPointsScroller {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 48px; /* leave space for arrows visually */
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Contact point card: rounded small boxes like in the mock */
+.contactPointCard {
+  flex: 0 0 23%;
+  max-width: 23%;
+  min-width: 160px;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative; /* for absolute delete button */
+}
+
+/* arrows: positioned centrally left/right and above content */
+.arrowLeft,
+.arrowRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(0,0,0,0.06);
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  z-index: 10;
+}
+
+.arrowLeft { left: 8px; }
+.arrowRight { right: 8px; }
+
+.arrowLeft img, .arrowRight img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  transform: none;
+}
+
+/* Small screens: allow cards to shrink and wrap into multiple rows if viewport is narrow */
+@media (max-width: 720px) {
+  .subCompaniesContainer { gap: 10px; }
+  .customerItem { padding: 10px; border-radius: 12px; }
+  .contactPointsScroller { gap: 10px; justify-content: flex-start; }
+  .contactPointCard { min-width: 140px; height: 100px; padding: 10px; }
+}
+
+/* Customer List */
+.customerList {
+  width: 100%;
+}
+
+.customerList h2 {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.customerItem {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  width: 100%;
+  margin-left: 0;
+  background-color: #ffffff;
+}
+
+.customerHeader {
+  display: flex;
+  align-items: center;
+}
+
+.customerHeader > span {
+  flex-grow: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.actions button {
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+}
+
+.actions img {
+  width: 16px;
+  height: 16px;
+}
+
+.expanded img {
+  transform: rotate(180deg);
+}
+
+/* Customer Details */
+.customerDetails {
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.customerDetails.companyDetails {
+  margin-bottom: 20px; /* เพิ่มระยะห่างด้านล่าง */
+}
+
+.contactPointsSection {
+  margin-top: 20px; /* เพิ่มระยะห่างด้านบน */
+}
+
+.customerDetails .employeeDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+/* Pagination */
+.paginationContainer {
+  position: fixed;
+  bottom: 0;
+  left: 80px;
+  width: calc(100% - 60px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  padding: 15px 0;
+  z-index: 999;
+}
+
+.paginationContainer button {
+  background-color: #7bb92f;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin: 0 5px;
+}
+
+.paginationContainer span {
+  font-size: 16px;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+}
+
+/* Popup Overlay */
+.popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+  width: 850px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+  max-height: 80vh; /* เพิ่มความสูงสูงสุด */
+  overflow-y: auto; /* ให้สามารถเลื่อนดูข้อมูลได้ */
+  overflow-x: hidden; /* ปิดการเลื่อนแนวนอน */
+}
+
+.popup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: red;
+}
+
+.closeButton:hover {
+  color: #000;
+}
+
+/* Form and Inputs */
+.leftContainer,
+.rightContainer {
+  flex: 1;
+  margin: 0 10px;
+}
+
+.formContainer {
+  display: flex;
+  flex-direction: row;  /* ให้มีการแสดงข้อมูลในรูปแบบสองคอลัมน์ */
+  justify-content: space-between;
+  width: 100%;
+}
+
+.popup h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.popup form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.popup form input,
+.popup form select {
+  margin-bottom: 8px;
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #f2f2f2;
+  font-size: 14px;
+}
+
+.dropdownContainer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.dropdownContainer select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  box-sizing: border-box;
+}
+
+.popupTitle {
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+
+.passwordInput {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  outline-offset: 2px;
+  transition: border-color 0.3s ease;
+}
+.passwordInput:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.popupButtonGroup {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.submitButton, .cancelButton {
+  flex: 1;
+  padding: 10px 0;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submitButton {
+  background-color: #007bff;
+  color: white;
+}
+
+.submitButton:hover {
+  background-color: #0056b3;
+}
+
+.cancelButton {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.cancelButton:hover {
+  background-color: #bdbdbd;
+}
+
+.createButton {
+  background: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.createButton:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.createButton:hover {
+  background-color: #369;
+  transform: scale(1.05);
+}
+
+/* Contact and Error Handling */
+.contactContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.contactInputGroup {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.contactInputGroup .formGroup {
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+.createButtonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.contactContainer select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+  background-color: #f2f2f2;
+}
+
+.contactContainer input {
+  flex: 2;
+  padding: 8px;
+  border-radius: 5px;
+  background-color: #f2f2f2;
+}
+
+.contactContainer button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contactContainer img {
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  display: flex;
+}
+
+.addContactButton {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  width: 35%;
+}
+
+.reviewFormContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  margin: 24px 0 16px 0;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.reviewLeft, .reviewRight {
+  flex: 1;
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 18px 22px;
+  box-sizing: border-box;
+  min-width: 260px;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #3b5998;
+  letter-spacing: 0.5px;
+}
+
+.reviewGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reviewRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.reviewLabel {
+  font-weight: bold;
+  min-width: 120px;
+  color: #444;
+  text-align: left;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.adminPasswordPopup {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 32px 32px 24px 32px;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  top: 0vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.adminPasswordTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.adminPasswordInput {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin-bottom: 28px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.adminPasswordInput:focus {
+  border: 1.5px solid #4caf50;
+}
+
+.adminPasswordButtonGroup {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+}
+
+.adminPasswordSubmit {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 0;
+  width: 48%;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.adminPasswordSubmit:hover {
+  background: #4caf50;
+}
+
+.adminPasswordCancel {
+  background: #f2f2f2;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 0;
+  width: 48%;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.adminPasswordCancel:hover {
+  background: #e0e0e0;
+}
+
+.reviewContactBox {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.reviewTitle {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #3b5998;
+  margin-bottom: 10px;
+}
+
+.reviewValue {
+  color: #222;
+  word-break: break-all;
+  flex: 1;
+}
+
+.loadingCenter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px; /* หรือ 100vh ถ้าต้องการกลางจอเต็ม */
+  font-size: 1.5rem;
+  color: #555;
+}
+
+.removeButton {
+  background: #FF3B3B;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  margin: auto;
+}
+
+.removeButton img {
+  width: 20px;
+  height: 20px;
+}
+
+.formGroup {
+  width: 100%;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.formGroup input,
+.formGroup select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inputError {
+  border-color: red;
+}
+
+.errorMessage {
+  color: red;
+  font-size: 0.8rem;
+}
+
+.formGroup input[type="checkbox"] {
+  margin-left: 0px;
+  width: 10%;
+}
+
+.addContactButtonContainer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.errorMessage {
+  color: red;
+  font-size: 12px;
+}
+
+/* Detail and Scroll Handling */
+.detailItem {
+  display: flex;
+  gap: 10px; /* เพิ่มระยะห่างระหว่าง Label และ Value */
+}
+
+.detailLabel {
+  font-weight: bold;
+  min-width: 120px; /* กำหนดความกว้างขั้นต่ำของ Label */
+  text-align: left; /* จัด Label ชิดซ้าย */
+}
+
+.detailItem span {
+  text-align: left; /* จัดข้อความของ Value ชิดซ้าย */
+}
+
+.detailItem > span:last-child,
+.contactItem > span:last-child {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 50%; /* แบ่งครึ่งฝั่งขวา */
+  margin-bottom: 10px;
+}
+
+.detailItem,
+.contactItem {
+  margin-bottom: 8px;
+  overflow: visible;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.contactLabel {
+  font-weight: bold;
+  min-width: 80px;
+  margin-right: 10px;
+}
+
+.deleteButton {
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+}
+
+.deleteButton img {
+  width: 16px;
+  height: 16px;
+}
+
+.deleteButton:hover {
+  background-color: #ff3b3b;
+  border-radius: 5px;
+}
+
+/* Menu Handling */
+.menuContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.menuContent {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: white;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.menuContainer:hover .menuContent {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menuContent button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  text-align: left;
+  width: 100%;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  border-radius: 0;
+}
+
+.menuContent button:hover {
+  background-color: #ff3b3b;
+  color: white;
+  border-radius: 0;
+}
+
+/* New Company Form */
+.newCompanyForm {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.newCompanyForm input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  background-color: #f2f2f2;
+}
+
+.newCompanyForm button {
+  background: #7bb92f;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Confirmation and Edit Buttons */
+.confirmButton {
+  background: #7bb92f;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.editButton {
+  background: #fc7171;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.buttonContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 0;
+}
+
+/* Details Container */
+.detailContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.companyDetails,
+.employeeDetails {
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.employeeContact {
+  margin-bottom: 10px;
+  border: none;
+}
+
+.employeeDetails {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+
+.employeeDetailsContainer {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+}
+
+.scrollButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.scrollButton.left {
+  left: 0;
+}
+
+.scrollButton.right {
+  right: 0;
+}
+
+.detailsContainer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px;
+  flex-wrap: wrap;
+}
+
+.detailsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.detailsTable td {
+  padding: 5px;
+  vertical-align: top;
+}
+
+.customerInfo,
+.employeeInfo {
+  flex: 1;
+  min-width: 150px;
+  max-width: 50%;
+  box-sizing: border-box;
+  word-wrap: break-word;
+}
+
+.customerInfo {
+  padding-right: 10px;
+}
+
+.employeeInfo {
+  padding-left: 10px;
+}
+
+.employeeContact {
+  margin-bottom: 10px;
+  border: none;
+}
+
+.subCompany {
+  margin-top: 20px;
+}
+
+.SubCompanypopupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.Subcompanypopup {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 500px;
+  max-width: 100%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.SubCompanycloseButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.SubCompanyformContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.SubCompanyleftContainer h2 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.SubCompanyformGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px; /* ระยะห่างระหว่าง label และ input/element ในแนวนอน */
+  margin-bottom: 15px; /* เพิ่มระยะห่างระหว่างบรรทัด */
+}
+
+
+.SubCompanyformGroup label {
+  flex: 1; /* กำหนดความกว้างให้ label */
+  font-weight: bold;
+}
+
+.SubCompanyformGroup select,
+.SubCompanyformGroup input {
+  flex: 2; /* กำหนดความกว้างให้ dropdown หรือ input */
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.SubCompanyformGroup select {
+  flex: 2; /* ให้ dropdown กว้างกว่า label */
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.SubCompanyformGroup input {
+  max-width: 100%; /* ปรับขนาดช่อง Contact Value */
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.SubCompanyformGroup .removeButton {
+  background: #ff3b3b;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.subCompanyItem .actions {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.SubCompanyformGroup .removeButton img {
+  width: 16px;
+  height: 16px;
+}
+
+.SubCompanyinputError {
+  border-color: red;
+}
+
+.SubCompanyerrorMessage {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.SubCompanycreateButtonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.SubCompanycreateButton {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.SubCompanycreateButton:hover {
+  background-color: #45a049;
+}
+
+
+/* Company Header and Actions */
+.companyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.companyHeader h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.companyActions {
+  display: flex;
+  gap: 10px;
+}
+
+.companyActions button img {
+  width: 18px;
+  height: 18px;
+}
+
+.customerDetailsContainer {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  width: 100%;
+}
+
+.customerDetails,
+.contactPoints {
+  flex: 1;
+  margin: 10px;
+}
+
+.customerDetails div,
+.contactPoints div {
+  display: flex;
+  flex-direction: column;
+}
+
+.customerDetails div strong,
+.contactPoints div strong {
+  min-width: 150px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.contactPoints {
+  background-color: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+@media screen and (max-width: 768px) {
+  .employeeDetails {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contactPoint ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.contactPoint ul li {
+  margin-bottom: 5px;
+}
+
+.contactPoint div {
+  margin-bottom: 5px;
+}
+
+/* Request List */
+.requestList {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.requestItem {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+}
+
+.requestItem:last-child {
+  border-bottom: none;
+}
+
+.requestDetail {
+  margin-bottom: 5px;
+}
+
+.noRequests {
+  text-align: center;
+  color: #777;
+}
+
+/* Employee Popup */
+.EmployeepopupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.Employeepopup {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
+  max-width: 450px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.Employeepopup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.Employeepopup::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.Employeepopup::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.EmployeecloseButton {
+  background: none;
+  border: none;
+  font-size: 24px; 
+  cursor: pointer;
+  float: right;
+  color: red; 
+}
+
+.EmployeecloseButton:hover {
+  color: #000; 
+}
+
+.Employeeh2 {
+  margin-top: 0;
+  font-size: 26px; 
+  color: #444; 
+  text-align: center; 
+}
+
+.EmployeeformGroup {
+  margin-bottom: 15px; 
+}
+
+.EmployeeinputField {
+  width: 98%;
+  padding: 8px; 
+  border: 1px solid #ccc;
+  border-radius: 6px; 
+  font-size: 16px; 
+}
+
+.EmployeeinputField:focus {
+  border-color: #4CAF50; 
+  outline: none; 
+}
+
+.EmployeecontactInputGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+}
+
+.EmployeeinputError {
+  border-color: red;
+}
+
+.EmployeeerrorMessage {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.EmployeeaddContactButtonContainer, .EmployeecreateButtonContainer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.EmployeeaddContactButton, .EmployeecreateButton {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.EmployeeaddContactButton:hover, .EmployeecreateButton:hover {
+  background-color: #45a049;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.EmployeeremoveButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 16px; 
+}
+
+.EmployeeremoveButton img {
+  width: 24px;
+  height: 24px;
+}
+
+.EmployeeremoveButton:hover img {
+  opacity: 0.7; 
+}
+
+.requestpopupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.requestpopup {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+  width: 450px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 20px;
+}
+
+.requestpopup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.requestpopup::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.requestpopup::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.requestcloseButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: red;
+}
+
+.requestpopupTitle {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: #333;
+  font-weight: bold;
+  text-align: center;
+}
+
+.requestList {
+  max-height: 300px;
+  overflow-y: auto;
+  width: 100%;
+  padding-right: 0;
+  margin-right: -8px;
+  border-bottom: none;
+}
+
+.requestItem {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: none; 
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.requestItem:last-child {
+  border-bottom: none;
+}
+
+.requestDetail {
+  font-size: 1em;
+  margin-bottom: 5px;
+  width: 100%;
+  text-align: center;
+}
+
+.requestButton {
+  background-color: #28a745;
+  color: white;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+  margin-right: 10px;
+}
+
+.requestButtonContainer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.requestButton:hover {
+  background-color: #218838;
+}
+
+.rejectButton {
+  background-color: #dc3545;
+}
+
+.rejectButton:hover {
+  background-color: #c82333;
+}
+
+.noRequests {
+  text-align: center;
+  color: #777;
+  font-size: 1em;
+}
+
+.requestCount {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 3px 7px;
+  font-size: 10px;
+  line-height: 1;
+  min-width: 20px;
+  text-align: center;
+}
+
+.customAlertOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.customAlert {
+  background: white;
+  padding: 20px 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.alertCloseButton {
+  display: block;
+  margin: 20px auto 0 auto;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.alertCloseButton:hover {
+  background-color: #0056b3;
+}
+
+.deleteAlertOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.deleteAlert {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.deleteAlert p {
+  font-size: 18px;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+.deleteAlert input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  border: 1px solid #cccccc;
+  font-size: 16px;
+}
+
+.deleteAlertButtonContainer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.deleteAlertButtonConfirm,
+.deleteAlertButtonCancel {
+  padding: 5px 20px !important;
+  border: none !important;
+  border-radius: 9px !important;
+  cursor: pointer !important;
+  font-size: 16px !important;
+  text-align: center !important;
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  background-color: #28a745 !important;
+  color: white !important;
+}
+
+.deleteAlertButtonConfirm:hover {
+  background-color: #218838 !important;
+}
+
+.deleteAlertButtonCancel {
+  background-color: #dc3545 !important;
+}
+
+.deleteAlertButtonCancel:hover {
+  background-color: #c82333 !important;
+}
+
+.customerDetailsWrapper {
+  display: flex;
+  flex-direction: column; /* จัดเรียงข้อมูลในแนวตั้ง */
+  gap: 10px; /* เพิ่มช่องว่างระหว่างข้อมูลแต่ละส่วน */
+}
+
+
+.contactPointsWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ลูกศรซ้ายและขวาชิดขอบ */
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 10px;
+  position: relative;
+}
+
+.contactPointsScroller {
+  display: flex; /* ใช้ flexbox สำหรับจัดการ์ดในแนวนอน */
+  gap: 10px; /* ระยะห่างระหว่างการ์ด */
+  width: 100% !important;
+  max-width: none !important;
+  overflow-x: auto;
+  overflow-y: visible;
+  box-sizing: border-box;
+  padding: 10px;
+  white-space: nowrap; /* ป้องกันการแตกแถว */
+  flex-wrap: nowrap; /* ป้องกันการ์ดขึ้นบรรทัดใหม่ */
+}
+
+.arrowLeft,
+.arrowRight {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 40px; /* ขนาดปุ่ม */
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.arrowLeft img,
+.arrowRight img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+
+
+.arrowLeft {
+  left: -20px; /* ระยะห่างจากขอบ */
+}
+
+.arrowRight {
+  right: -20px; /* ระยะห่างจากขอบ */
+}
+  
+
+
+.subCompanyList {
+  margin-top: 20px;
+}
+
+.subCompanyItem {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background-color: #f1f1f1;
+}
+
+
+.subCompanyItem h3 {
+  font-size: 16px;
+  margin: 0;
+  color: #333;
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customerDetailItem {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.customerDetailLabel {
+  min-width: 120px;
+  font-weight: bold;
+}
+
+.deleteRequestItem {
+  border: 0px solid #ddd;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.deleteRequestItem p {
+  margin: 8px 0;
+}
+
+.requestActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.acceptButton,
+.rejectButton {
+  padding: 8px 16px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.acceptButton {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.acceptButton:hover {
+  background-color: #45a049;
+}
+
+.rejectButton {
+  background-color: #f44336;
+  color: white;
+}
+
+.rejectButton:hover {
+  background-color: #e53935;
+}
+
+.subCompanyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.subCompanyActions {
+  display: flex;
+  gap: 10px;
+}
+
+.subCompanyActions button {
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.subCompanyActions img {
+  width: 16px;
+  height: 16px;
+}
+
+.subCompanyExpandButton img {
+  width: 16px;
+  height: 16px;
+}
+
+.subCompanyExpandButton.expanded img {
+  transform: rotate(180deg);
+}
+
+.subCompanyList {
+  margin-top: 30px;
+}
+
+
+
+/* คอนเทนเนอร์ซ้ายและขวา */
+.contactDetails, .contactPoints {
+  flex: 1;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* คอนเทนเนอร์ขวาที่จะแสดง Contact Points */
+.contactPoints {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ตั้งค่า Scrollbar สำหรับการเลื่อนข้อมูลทางขวา */
+.contactPoints::-webkit-scrollbar {
+  height: 8px; /* ความสูงของ scrollbar */
+}
+
+.contactPointsContainer::-webkit-scrollbar-thumb {
+  background: #ccc; /* สี scrollbar */
+  border-radius: 4px;
+}
+.contactPointsContainer::-webkit-scrollbar {
+  height: 8px; /* ความสูงของ scrollbar */
+}
+.contactPointsGrid::-webkit-scrollbar {
+  height: 8px;
+}
+.contactPointsGrid::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.contactPointsWrapper::-webkit-scrollbar {
+  height: 8px; /* ความสูงของ scrollbar */
+}
+
+.contactPointsWrapper::-webkit-scrollbar-thumb {
+  background-color: #ccc; /* สี scrollbar */
+  border-radius: 4px;
+}
+
+.contactPointsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+
+.contactPointsGrid {
+  display: flex;
+  overflow-x: auto; /* เปิดการเลื่อนในแนวนอน */
+  gap: 15px; /* ระยะห่างระหว่างการ์ด */
+  padding: 10px;
+  white-space: nowrap; /* ป้องกันการแตกแถว */
+  box-sizing: border-box;
+}
+
+.contactPointCard h4 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.contactPointCard {
+  position: relative; /* for absolute delete button */
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 220px;
+  max-width: 320px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(16,24,40,0.04);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  overflow: hidden;
+}
+
+/* Slightly larger, softer shadow on hover */
+.contactPointCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+}
+
+/* Content area */
+.contactPointCard .contactDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #222;
+  font-size: 0.95rem;
+}
+
+/* Header row: name + position (bolder) */
+.contactPointCard .contactDetail > div:first-child {
+  font-weight: 700;
+  color: #1f2937;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Position smaller and muted */
+.contactPointCard .contactDetail > div:nth-child(2) {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Ensure contact line displays value left and badge right */
+.contactPointCard .contactDetail .contactDetailMargin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* left: contact text, right: badge */
+  gap: 12px;
+  background: #fafafa;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.03);
+  font-size: 0.95rem;
+  color: #333;
+  min-width: 180px;
+  box-sizing: border-box;
+}
+
+/* small type badge on left (keep as inline) */
+.contactPointCard .contactDetail .contactDetailMargin > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Default badge: tighter, green accent, centered vertically at right */
+.defaultBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(90deg,#16a34a,#14a24a);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 0;
+  box-shadow: 0 6px 14px rgba(20,162,74,0.12);
+  white-space: nowrap;
+  align-self: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+/* star inside badge */
+.defaultBadge span {
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  margin-left: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* subtle hover (if actionable) */
+.defaultBadge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(20,162,74,0.14);
+}
+
+/* If you want a neutral (placeholder) badge for non-default, define a muted variant */
+.defaultBadge.muted {
+  background: linear-gradient(90deg,#fff7e6,#fff3d1);
+  color: #b36a00;
+  border: 1px solid rgba(179,106,0,0.08);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* Yellow default badge (used to indicate backend default=true) */
+.defaultBadgeYellow {
+  background: linear-gradient(90deg, #fff8e1, #fff3d7);
+  color: #8b5d00; /* darker yellow/brown for text */
+  border: 1px solid rgba(139,93,0,0.08);
+  box-shadow: 0 6px 14px rgba(255,193,7,0.06);
+}
+
+/* Keep setDefaultButton consistent but slightly smaller to fit card */
+.setDefaultButton {
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+}
+
+/* Ensure button spacing inside card */
+.contactDetail > .setDefaultButton {
+  margin-top: 6px;
+}
+
+/* Place delete button top-right inside contact card without overlapping content */
+.contactPointCard {
+  position: relative; /* ensure absolute children positioned relative to card */
+  padding-top: 18px; /* small extra top padding for the absolute button area */
+}
+
+/* absolute delete button wrapper */
+.contactPointDeleteButtonWrapper {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+/* small circular delete button (compact, non-blocking) */
+.contactPointDeleteButtonWrapper .deleteButton {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  cursor: pointer;
+}
+
+/* icon sizing and visual */
+.contactPointDeleteButtonWrapper .deleteButton img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+/* hover effect */
+.contactPointDeleteButtonWrapper .deleteButton:hover {
+  background: #fff7f7;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16,24,40,0.08);
+}
+
+/* Alert modal overlay */
+.alertOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45); /* dark translucent */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+/* Alert box */
+.alertBox {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Header */
+.alertHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  background: linear-gradient(90deg, rgba(6,182,212,0.06), rgba(255,255,255,0));
+}
+.alertTitle {
+  margin: 0;
+  font-size: 1rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Close icon (top-right) */
+.alertCloseIcon {
+  background: transparent;
+  border: none;
+  color: #d32f2f;           /* red */
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alertCloseIcon:hover {
+  background-color: rgba(211, 47, 47, 0.08);
+}
+
+.alertCloseIcon:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.12);
+}
+
+/* Body: comfortable form spacing */
+.alertBody {
+  padding: 18px;
+  display: block;
+  color: #0f172a;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+/* Form inputs inside alertBox (applies to Add / Edit popups) */
+.alertBody input[type="text"],
+.alertBody input[type="email"],
+.alertBody input[type="tel"],
+.alertBody textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15,23,42,0.08);
+  background: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+  font-size: 0.95rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color .12s, box-shadow .12s, transform .08s;
+}
+
+/* textarea height and spacing */
+.alertBody textarea { min-height: 84px; resize: vertical; }
+
+/* labels spacing */
+.alertBody label { display:block; font-weight:600; margin-bottom:6px; color:var(--muted); font-size:0.9rem; }
+
+/* input focus */
+.alertBody input:focus,
+.alertBody textarea:focus {
+  border-color: rgba(6,182,212,0.95);
+  box-shadow: 0 6px 20px rgba(6,182,212,0.08);
+  transform: translateY(-1px);
+}
+
+/* Footer buttons — primary and secondary styles */
+.alertFooter {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid rgba(2,6,23,0.04);
+  background: transparent;
+}
+
+/* primary ok button */
+.alertOkButton {
+  background: linear-gradient(180deg,var(--accent-2), #06a75b);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(16,185,129,0.12);
+  border: none;
+}
+.alertOkButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(16,185,129,0.14);
+}
+
+/* cancel / secondary button */
+.alertCancelButton,
+.alertOverlay .alertFooter .alertCancelButton {
+  background: #f3f4f6;
+  color: #111827;
+  border-radius: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(2,6,23,0.04);
+}
+.alertCancelButton:hover { background:#e9eef2; }
+
+/* Extra Contacts list styling */
+.alertBody .setDefaultButton,
+.alertBody .addContactButton,
+.setDefaultButton {
+  background: linear-gradient(90deg,var(--accent), #06b6d4);
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(6,182,212,0.08);
+}
+.alertBody .deleteButton {
+  background: #fff;
+  border: 1px solid rgba(2,6,23,0.06);
+  padding: 6px;
+  border-radius: 999px;
+}
+
+/* Edit modal specific tweaks */
+.editModal .alertBody {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-bottom: 6px;
+}
+
+.editSection label,
+.employeeBlock label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.editContactList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Employee block within edit modal */
+.employeeBlock {
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Contact rows */
+.contactRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.contactRow .contactType {
+  width: 22%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.contactRow .contactValue {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* small spacing */
+.contactRows { margin-top: 8px; }
+
+/* keep remove/add buttons compact in modal */
+.employeeBlock .removeButton {
+  width: 44px;
+  height: 36px;
+  padding: 6px;
+}
+
+.employeeBlock .createButton {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .contactRow { flex-direction: column; align-items: stretch; }
+  .contactRow .contactType { width: 100%; }
+  .employeeBlock { padding: 10px; }
+}
+
+/* Edit modal visual polish */
+.editModal {
+  max-width: 920px;
+  width: calc(100% - 40px);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(2,6,23,0.16);
+  border: 1px solid rgba(2,6,23,0.06);
+}
+
+.editModalHeader {
+  padding: 16px 20px;
+  background: linear-gradient(90deg, rgba(6,182,212,0.06), rgba(255,255,255,0));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.editModalSubtitle {
+  color: #0b2540;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.companyBadge {
+  background: linear-gradient(90deg,#10b981,#06b6d4);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+}
+
+/* layout inside modal: two columns (left: subcompany, right: contacts) */
+.editModalBody { padding: 18px 20px; }
+.editGrid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* responsive fallback */
+@media (max-width: 980px) {
+  .editGrid { grid-template-columns: 1fr; }
+  .contactsColumn { order: 2; }
+}
+
+/* section styles */
+.editSection label { display:block; margin-bottom:6px; font-weight:600; color:#0b2540; }
+.formRow { display:flex; gap:8px; margin-top:8px; }
+.formRow > div { flex:1; }
+
+/* contacts column */
+.sectionHeader { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.sectionHeader h4 { margin:0; font-size:1rem; color:#0b2540; }
+.smallNote { font-size:0.85rem; color:#6b7280; }
+
+/* employee blocks */
+.employeeBlock { background:#fff; border:1px solid rgba(2,6,23,0.04); padding:12px; border-radius:10px; margin-bottom:12px; box-shadow: 0 6px 18px rgba(2,6,23,0.03); }
+.employeeHeader { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+/* buttons */
+.ghostButton { background: transparent; border: 1px dashed rgba(2,6,23,0.06); color: #dc2626; padding:6px 10px; border-radius:8px; cursor:pointer; }
+.secondaryButton { background: #eefcf3; color: #0b5136; border: none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700; }
+.rowRight { display:flex; justify-content:flex-end; }
+
+/* footer override */
+.editModalFooter { padding: 12px 20px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(0,0,0,0.02)); }
+
+/* Slight input focus */
+.modalInput:focus { box-shadow: 0 6px 20px rgba(6,182,212,0.06); border-color: rgba(6,182,212,0.6); outline: none; transform: translateY(-1px); }
+
+/* Unified input style (use across modal and inline forms)
+   NOTE: removed attribute selector input[class*="modalInput"] to keep selectors "pure" for CSS Modules */
+.modalInput,
+.contactType,
+.contactValue,
+.popup form input,
+.popup form select,
+.contactModal .modalInput {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 185, 129, 0.12); /* soft green border */
+  background: #fbfff9; /* very light green tint */
+  font-size: 0.95rem;
+  color: #0b2540;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color .14s ease, box-shadow .14s ease, transform .06s;
+}
+
+/* Make small inputs consistent */
+.contactType,
+.contactValue {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+/* Input focus: subtle green glow & stronger border */
+.modalInput:focus,
+.contactType:focus,
+.contactValue:focus,
+.popup form input:focus,
+.popup form select:focus {
+  border-color: #10b981;
+  box-shadow: 0 8px 30px rgba(16,185,129,0.08);
+  transform: translateY(-1px);
+}
+
+/* Disabled inputs slightly muted */
+.modalInput[disabled],
+.contactType[disabled],
+.contactValue[disabled] {
+  background: #f4f7f4;
+  color: #6b7280;
+  border-color: rgba(16,185,129,0.06);
+}
+
+/* Primary / Confirm buttons — green brand */
+.alertOkButton,
+.createButton,
+.submitButton,
+.adminPasswordSubmit,
+.contactModal .alertOkButton {
+  background: linear-gradient(180deg,#16a34a,#059669);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(16,185,129,0.12);
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.alertOkButton:hover,
+.createButton:hover,
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(16,185,129,0.16);
+}
+
+/* Secondary buttons (subtle green outline / fill) */
+.alertCancelButton,
+.secondaryButton {
+  background: #f0fbf5;
+  color: #065f46;
+  border: 1px solid rgba(16,185,129,0.12);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.alertCancelButton:hover,
+.secondaryButton:hover {
+  background: #e6f9ee;
+  transform: translateY(-1px);
+}
+
+/* Ghost / destructive small button */
+.ghostButton {
+  background: transparent;
+  border: 1px dashed rgba(16,185,129,0.12);
+  color: #dc2626; /* keep delete red */
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Remove button (small circular) — harmonize with green theme for confirm actions */
+.removeButton,
+.EmployeecloseButton {
+  background: #fff;
+  border: 1px solid rgba(16,185,129,0.10);
+  color: #065f46;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Ensure modal inputs / buttons spacing is consistent */
+.editSection .modalInput,
+.contactsColumn .modalInput,
+.employeeBlock .modalInput {
+  margin-bottom: 10px;
+}
+
+/* Small notes and badges in green theme */
+.smallNote,
+.companyBadge {
+  color: #064e3b;
+}
+
+/* Improve contrast on defaultBadge to align with green theme */
+.defaultBadge {
+  background: linear-gradient(90deg,#10b981,#06b6d4);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight:700;
+  box-shadow: 0 10px 24px rgba(16,185,129,0.10);
+}
+
+/* Make .alertBody inputs flow nicely on small screens */
+@media (max-width: 720px) {
+  .modalInput, .contactType, .contactValue {
+    font-size: 0.94rem;
+    padding: 10px;
+  }
+  .editGrid { grid-template-columns: 1fr; }
+}
+
+/* Center the Add Contact button inside employee block in Edit popup */
+.addContactCenter {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+  box-sizing: border-box;
+ }
+
+/* Visible framed style for SubCompany children (only child entries under a company group).
+   This targets the rendered subCompany rows (.customerItem inside .subCompaniesContainer under a .companyItem)
+   so parent/company cards are not affected. */
+.companyItem > .subCompaniesContainer > .customerItem {
+  border: 1.25px solid rgba(16, 185, 129, 0.16) !important; /* soft green frame */
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  box-shadow: 0 8px 18px rgba(16,24,40,0.04) !important;
+  margin-bottom: 10px !important;
+  box-sizing: border-box !important;
+}
+
+/* Slightly stronger variant when you want more emphasis — add class="highlight" to the customerItem */
+.companyItem > .subCompaniesContainer > .customerItem.highlight {
+  border-color: rgba(16,185,129,0.28) !important;
+  box-shadow: 0 12px 28px rgba(16,185,129,0.06) !important;
+}
+
+/* Ensure nested actions remain positioned correctly inside framed child */
+.companyItem > .subCompaniesContainer > .customerItem .actions {
+  position: relative;
+  z-index: 2;
+}
+
+/* Small-screen tweak to keep spacing pleasant */
+@media (max-width: 720px) {
+  .companyItem > .subCompaniesContainer > .customerItem {
+    padding: 10px !important;
+    border-radius: 8px !important;
+  }
+}
+

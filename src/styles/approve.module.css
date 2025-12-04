@@ -1,0 +1,410 @@
+.container {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    padding-left: 100px; /* เพิ่มระยะห่างสำหรับ Navbar */
+}
+
+.content {
+    text-align: center;
+    width: 100%;
+}
+
+.h1 {
+    font-family: 'Times New Roman', serif;
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.filterSection {
+    display: flex;
+    justify-content: space-between;
+    width: 95%;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    margin-top: 30px;
+    font-family: 'Times New Roman', serif;
+    font-size: 18px;
+    color: #333;
+}
+
+.filterSection label {
+    font-family: 'Times New Roman', serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-right: 10px;
+}
+
+.tableSection {
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.tableSection table {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.tableSection thead,
+.tableSection tbody {
+    width: 100%;
+}
+
+.tableSection th, .tableSection td {
+    font-family: 'Times New Roman', serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    padding: 14px 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #e9e9e9;
+}
+
+.tableSection th {
+    font-weight: 700;
+    font-size: 18px;
+    background: transparent;
+}
+
+.tableSection td {
+    background-color: #fff;
+}
+
+.tableSection tr:hover {
+    background-color: #f5f5f5;
+}
+
+.select {
+    padding: 10px 15px;
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+    appearance: none;
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+    width: 220px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="none" stroke="gray" stroke-width="1px" d="M0 0l2 2 2-2"/></svg>');
+}
+
+.select:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+.select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+}
+
+.statusOpen {
+    color: red !important; /* สีแดงสำหรับ Open */
+}
+  
+.statusPending {
+    color: orange !important; /* สีส้มสำหรับ Pending */
+}
+  
+.statusClosed {
+    color: green !important; /* สีเขียวสำหรับ Closed */
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:hover {
+  background-color: #f6f6f6;
+  cursor: pointer;
+}
+
+.caseModal {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;        /* max width of modal */
+  max-height: calc(100vh - 80px); /* keep gap from viewport edges */
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  overflow: hidden; /* hide outer overflow; internal content will scroll */
+  outline: none;
+}
+
+/* Ensure overlay centers the modal and dims background */
+.caseModalOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 3000;
+  padding: 20px; /* small gap on mobile */
+}
+
+/* Content area scrolls independently inside the modal */
+.caseModalContent {
+  /* increased base font-size for modal content for better readability */
+  font-size: 15px; /* was smaller */
+  color: #111;     /* darker body text for good contrast */
+  padding: 18px 20px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 120px); /* leave room for header/controls */
+  overflow-y: auto;
+}
+
+/* Close button positioned top-right of modal */
+.closeModalBtn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: #b22222;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  z-index: 2100;
+}
+
+.caseModalTitle {
+  font-size: 24px; /* larger main title */
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: #1f6f1f; /* slightly darker green for contrast */
+}
+
+/* Grid layout helpers (already added) */
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.overviewCard, .customerCard {
+  padding: 12px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Key / Value rows — align label and value into two fixed columns so values line up */
+.kv {
+  display: grid;
+  grid-template-columns: 140px 1fr; /* key column fixed, value column flexible */
+  gap: 12px;
+  padding: 6px 0;
+  align-items: center; /* vertically center key and value */
+  font-size: 14px; /* increase for readability */
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* key styling (left side) */
+.kvKey {
+  /* keep a fixed width visually via grid; left align label text */
+  color: #333;     /* darker label color */
+  font-weight: 700; /* stronger weight for keys */
+  text-align: left;
+  padding-right: 8px;
+}
+
+/* value styling (right side) — left aligned and wraps naturally */
+.kvVal {
+  color: #0b0b0b;  /* very dark value text for max contrast */
+  text-align: left; /* show value immediately after the key */
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 14px;
+}
+
+/* separator inside cards */
+.cardSep {
+  border: none;
+  border-top: 1px solid #f0f0f0;
+  margin: 8px 0;
+}
+
+/* Update info cards */
+.updateGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.updateCard {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+}
+.updateLabel { font-size: 13px; font-weight: 700; margin-bottom: 6px; color:#222; }
+.updateValue { font-size: 14px; white-space: pre-wrap; color:#111; }
+
+/* Images */
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.imageThumb { cursor: pointer; text-align: center; }
+.imageThumb .image { width: 100%; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; }
+.imageDesc { font-size: 13px; margin-top: 6px; color: #444; }
+
+/* Buttons */
+.caseModalBtnGroup { display:flex; gap: 8px; margin-top: 8px; justify-content:flex-end; }
+.approveBtn { background:#2e8b57; color:white; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+.rejectBtn { background:#d9534f; color:white; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+.requestApproveBtn { background:#007bff; color:white; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+
+/* Reject section */
+.rejectSection {
+  background: #fff8f8;
+  border: 1px solid #f1d6d6;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Reason input */
+.rejectInput {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.rejectInput:focus {
+  border-color: #d66;
+  box-shadow: 0 0 0 4px rgba(214,102,102,0.08);
+}
+
+/* Button group layout */
+.rejectBtnGroup {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+/* Confirm Reject button (primary, destructive) */
+.confirmRejectBtn {
+  background: linear-gradient(180deg, #e0524a, #c43b34);
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 14px rgba(196,59,52,0.18);
+  transition: transform .08s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.confirmRejectBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(196,59,52,0.18);
+}
+.confirmRejectBtn:active {
+  transform: translateY(0);
+  opacity: 0.95;
+}
+.confirmRejectBtn:focus {
+  outline: 3px solid rgba(196,59,52,0.18);
+  outline-offset: 2px;
+}
+
+/* Cancel button (neutral) */
+.cancelRejectBtn {
+  background: #fff;
+  color: #333;
+  border: 1px solid #cfcfcf;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background .12s ease, border-color .12s ease, transform .08s ease;
+}
+.cancelRejectBtn:hover {
+  background: #f7f7f7;
+  border-color: #bdbdbd;
+  transform: translateY(-1px);
+}
+.cancelRejectBtn:active {
+  transform: translateY(0);
+}
+.cancelRejectBtn:focus {
+  outline: 3px solid rgba(0,0,0,0.08);
+  outline-offset: 2px;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .tableSection table {
+    font-size: 14px;
+  }
+  .tableSection th,
+  .tableSection td {
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .caseModal {
+    max-width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .caseModalContent {
+    max-height: calc(100vh - 120px);
+  }
+  .closeModalBtn { top: 6px; right: 8px; font-size: 20px; }
+}
+
+@media (max-width: 820px) {
+  .modalGrid { grid-template-columns: 1fr; }
+  .updateGrid { grid-template-columns: 1fr; }
+  .kvKey { width: 120px; flex-basis: 120px; }
+  .caseModalContent { font-size: 14px; }
+  .cardTitle { font-size: 15px; }
+}
+
+@media (max-width: 520px) {
+  .rejectBtnGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .confirmRejectBtn, .cancelRejectBtn {
+    width: 100%;
+  }
+}

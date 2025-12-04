@@ -1,0 +1,1625 @@
+.container {
+  width: 100%;
+  padding: 20px;
+  background-color: #ffffff;
+  font-family: "Times New Roman", serif;
+}
+
+.h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.detailsContainer {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.subcompanyDetails, .contactPointDetails {
+  width: 48%;
+  flex: 1;
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 0 10px;
+  flex-grow: 1;
+  min-width: 300px;
+}
+
+.caseDetailsContainer {
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: block;
+  min-height: 100px;
+}
+
+.caseDetailsContainer img {
+  max-width: 100%;
+  height: auto;
+  margin-top: 10px;
+}
+
+.formContainer {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  text-align: center;
+  font-family: "Times New Roman", serif;
+}
+
+.inputGroup {
+  margin-bottom: 28px;
+}
+
+.inputLabel {
+  min-width: 150px;
+  font-weight: bold;
+  margin-right: 10px;
+  text-align: right;
+}
+
+.inputGroup label {
+  min-width: 150px; /* กำหนดความกว้างขั้นต่ำสำหรับ label */
+  text-align: right;
+  margin-right: 10px;
+}
+
+.inputGroup input,
+.inputGroup textarea {
+  width: calc(100% - 45px); /* ปรับให้เท่ากับ input ที่มีไอคอน */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: "Times New Roman", serif;
+}
+
+.inputGroup input {
+  padding-right: 45px; /* เพิ่ม padding ด้านขวาเพื่อเว้นพื้นที่เท่าไอคอน */
+}
+
+.inputGroup .inputWithIcon {
+  position: relative;
+  width: 100%; /* ขยาย input ให้เต็มพื้นที่ */
+}
+
+.inputGroup .inputWithIcon img {
+  position: relative;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.submitButton {
+  background-color: #28a745; /* สีเขียว */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: "Times New Roman", serif;
+}
+
+
+.submitButton:hover {
+  background-color: #218838; /* สีเขียวเข้ม */
+}
+
+.iconOutside {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* Overlay (centered) */
+.popupOverlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.55);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	z-index: 11000;
+}
+
+/* Modal card */
+.popupContent {
+	background: #fff;
+	width: min(900px, 96%);
+	max-width: 900px;
+	border-radius: 12px;
+	padding: 18px;
+	box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+	position: relative;
+	overflow: hidden;
+}
+
+/* Close button top-right */
+.popupCloseBtn {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: transparent;
+	border: none;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	color: #666;
+	padding: 6px 10px;
+	border-radius: 6px;
+}
+.popupCloseBtn:hover { background: rgba(0,0,0,0.06); }
+
+/* Body: responsive 2-column layout */
+.popupBody {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	align-items: start;
+}
+
+/* On larger screens show preview + form */
+@media (min-width: 720px) {
+	.popupBody {
+		grid-template-columns: 260px 1fr;
+	}
+}
+
+/* Preview column */
+.popupPreview {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	min-height:180px;
+	border-radius:10px;
+	background: #fafafa;
+	border: 1px dashed #eee;
+	padding: 14px;
+}
+
+/* selected preview image(s) */
+.popupPreviewImg {
+	max-width: 220px;
+	max-height: 220px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	border-radius: 8px;
+	box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+	border: 1px solid #f0f0f0;
+}
+
+/* placeholder when no image */
+.popupPlaceholder {
+	color:#888;
+	font-size:14px;
+	text-align:center;
+	padding: 8px;
+}
+
+/* Form column */
+.popupForm {
+	display:flex;
+	flex-direction:column;
+	gap: 12px;
+}
+
+/* Title inside form (smaller than page title) */
+.popupTitle {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 700;
+	color: #222;
+}
+
+/* label */
+.popupLabel {
+	font-size: 13px;
+	color: #444;
+	margin-top: 6px;
+}
+
+/* Description input reused .descriptionInput but ensure full width */
+.descriptionInput {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	font-size: 14px;
+	outline: none;
+	transition: border-color .12s ease, box-shadow .12s ease;
+}
+.descriptionInput:focus {
+	border-color: #2296f3;
+	box-shadow: 0 6px 18px rgba(34,150,243,0.12);
+}
+
+/* Actions row */
+.popupActions {
+	display:flex;
+	gap:12px;
+	margin-top:6px;
+}
+
+/* Buttons styles (reuse but tuned) */
+.uploadButton {
+	background: #2f9e44;
+	color: #fff;
+	border: 0;
+	padding: 10px 16px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+}
+.uploadButton:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+.cancelButton {
+	background: #e55353;
+	color: #fff;
+	border: 0;
+	padding: 10px 14px;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+/* Small screens: buttons expand */
+@media (max-width:719px) {
+	.popupActions { flex-direction: row; }
+	.uploadButton, .cancelButton {
+		flex: 1 1 auto;
+	}
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+@media (max-width: 800px) {
+  .detailsContainer {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .subcompanyDetails, .contactPointDetails {
+    width: 100%;
+    margin: 0 0 10px 0;
+    min-width: unset;
+  }
+  .inputGroup label {
+    text-align: left;
+    min-width: 100px;
+  }
+}
+
+.modalContent {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 600px;
+  max-width: 90%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.removeButton {
+  position: absolute;
+  top: 5px; /* ห่างจากขอบด้านบน */
+  right: 5px; /* ห่างจากขอบด้านขวา */
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.removeButton:hover {
+  background-color: darkred; /* เปลี่ยนสีเมื่อ hover */
+}
+
+.iconContainer img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.buttonGroup {
+  margin-top: 15px;
+}
+
+.uploadButton {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.cancelButton {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.descriptionInput {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: "Times New Roman", serif;
+}
+
+.uploadButton:hover {
+  background-color: #45a049;
+}
+
+.cancelButton:hover {
+  background-color: #d32f2f;
+}
+
+.inputWithIcon {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.inputWithIcon input,
+.inputWithIcon textarea {
+  width: calc(100% - 45px); /* ลดขนาด input เพื่อเว้นพื้นที่สำหรับไอคอน */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: "Times New Roman", serif;
+}
+
+
+.previewOverlay {
+  position: fixed;
+  z-index: 9999;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} 
+
+.previewImage {
+  max-width: 120px;
+  max-height: 120px;
+  margin: 4px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+}
+
+.iconOutsideInput {
+  margin-left: 10px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.imageGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.imageItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fafbfc;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  max-width: 140px;
+}
+
+.imageItem img {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  margin-bottom: 4px;
+}
+
+.imageItem p {
+  font-size: 0.95em;
+  color: #444;
+  margin: 0;
+  text-align: center;
+  word-break: break-word;
+}
+
+.uploadedImagesContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* จัดให้คอนเทนเนอร์ทั้งหมดอยู่ตรงกลาง */
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.uploadedImagesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.imageItem {
+  width: 120px;
+  margin-bottom: 8px;
+}
+
+.uploadedImage {
+  cursor: pointer;
+  width: 100%;
+  max-width: 120px;
+  max-height: 120px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  object-fit: cover;
+}
+
+.uploadedImageDesc {
+  font-size: 13px;
+  margin: 4px 0 0 0;
+  text-align: center;
+  word-break: break-word;
+}
+
+.buttonGroup {
+  display: flex;
+  justify-content: center; /* จัดให้อยู่ตรงกลาง */
+  gap: 20px; /* ระยะห่างระหว่างปุ่ม */
+  margin-top: 15px; /* เพิ่มระยะห่างด้านบน */
+}
+
+.saveButton {
+  background-color: #f0ad4e; /* สีส้ม */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: "Times New Roman", serif;
+}
+
+
+.saveButton:hover {
+  background-color: #ec971f; /* สีส้มเข้ม */
+}
+
+.imageItem p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #555;
+}
+
+.uploadedRemarkImagesContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.remarkImageRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.remarkImageGroup {
+  display: flex;
+  justify-content: center;
+  gap: 10px; /* ระยะห่างระหว่างรูปภาพ */
+}
+
+.remarkImageItem {
+  position: relative; /* กำหนดตำแหน่งแบบ relative เพื่อให้ปุ่มสามารถอ้างอิงตำแหน่งได้ */
+  display: inline-block;
+}
+
+.remarkImageItem img {
+  width: 100px; /* กำหนดขนาดของรูปภาพ */
+  height: 100px;
+  object-fit: cover; /* ปรับรูปภาพให้เต็มพื้นที่ที่กำหนดโดยไม่ยืดหรือหด */
+}
+
+.remarkDescription {
+  text-align: center;
+  margin-top: 10px; /* ระยะห่างระหว่างรูปภาพกับคำอธิบาย */
+  font-size: 14px; /* ขนาดของคำอธิบาย */
+  color: #333; /* สีของข้อความคำอธิบาย */
+}
+
+.remarkDescription strong {
+  color: #000; /* สีของคำว่า Remark */
+}
+
+.remarkRemoveButton {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: red;
+  color: white;
+  cursor: pointer;
+  border: none;
+  padding: 5px;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.symptomImageRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.symptomImageGroup {
+  display: flex;
+  justify-content: center;
+  gap: 10px; /* ระยะห่างระหว่างรูปภาพ */
+}
+
+.symptomImageItem {
+  position: relative; /* กำหนดตำแหน่งแบบ relative เพื่อให้ปุ่มสามารถอ้างอิงตำแหน่งได้ */
+  display: inline-block;
+}
+
+.symptomImageItem img {
+  width: 100px; /* กำหนดขนาดของรูปภาพ */
+  height: 100px;
+  object-fit: cover; /* ปรับรูปภาพให้เต็มพื้นที่ที่กำหนดโดยไม่ยืดหรือหด */
+}
+
+.symptomDescription {
+  text-align: center;
+  margin-top: 10px; /* ระยะห่างระหว่างรูปภาพกับคำอธิบาย */
+  font-size: 14px; /* ขนาดของคำอธิบาย */
+  color: #333; /* สีของข้อความคำอธิบาย */
+}
+
+.symptomDescription strong {
+  color: #000; /* สีของคำว่า Remark */
+}
+
+.symptomRemoveButton {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: red;
+  color: white;
+  cursor: pointer;
+  border: none;
+  padding: 5px;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.reviewModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px; /* เพิ่ม padding เพื่อให้มีระยะห่างรอบๆ popup */
+}
+
+.reviewModalContent {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 950px;
+  max-width: 80%;
+  max-height: 600px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.reviewModalContent h2 {
+  text-align: center;
+  width: 100%;
+}
+
+.reviewModalContent p {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.reviewButtonGroup {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.reviewUploadButton {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 10px; /* เพิ่มระยะห่างทางด้านซ้ายของปุ่ม */
+}
+
+.reviewCancelButton {
+  background-color: #f44336;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 10px; /* เพิ่มระยะห่างทางด้านขวาของปุ่ม */
+}
+
+.reviewUploadButton:hover {
+  background-color: #45a049;
+}
+
+.reviewCancelButton:hover {
+  background-color: #d32f2f;
+}
+
+.reviewImageGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+
+
+
+.reviewImageGroup img {
+  width: 100px;
+  height: auto;
+  margin-bottom: 5px;
+}
+
+
+.reviewImageGroup p {
+  margin: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.readOnlyInput {
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+}
+
+.updateInfoDetailsContainer {
+  margin-bottom: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px #e0e0e0;
+  font-family: "Times New Roman", serif;
+  text-align: left;
+  display: block; /* ยืนเป็นบล็อกปกติ */
+  padding: 12px 16px;
+  margin-left: 0;
+  margin-right: 0;
+}
+.updateInfoDetailsTitle {
+  margin-top: 0;
+  margin-bottom: 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 0;
+}
+
+.updateInfoDetailsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ป้ายชื่อ: กำหนดความกว้างคงที่และจัดชิดซ้าย (ตำแหน่งคงที่เพื่อให้ค่าตรงกัน) */
+.updateInfoDetailsLabel {
+  width: 220px; /* ปรับตามความเหมาะสม (ขยาย/ย่อได้) */
+  padding: 8px 12px 8px 0;
+  text-align: left; /* ให้ข้อความป้ายชิดซ้าย */
+  vertical-align: top; /* ถ้ามีหลายบรรทัดให้เริ่มจากด้านบนตรงกัน */
+  font-weight: 600;
+}
+
+/* คอลัมน์ค่าต่าง ๆ จัดชิดซ้ายและมี spacing เหมาะสม */
+.updateInfoDetailsValue {
+  padding: 8px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ข้อความภายในค่า: ให้แต่ละบรรทัดเรียงกันและไม่มีการ center */
+.updateInfoDetailsText {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* แต่ละบรรทัดของข้อความ (multi-line) */
+.updateInfoDetailsLine {
+  display: block;
+  margin: 2px 0;
+}
+
+/* รูปภาพย่อยภายในข้อมูลล่าสุด ให้วางใต้ข้อความและชิดซ้าย */
+.updateInfoImagesWrapper {
+  margin-top: 8px;
+  text-align: left;
+}
+
+/* กริดรูปภาพ ให้เรียงเป็นบรรทัดและชิดซ้าย */
+.updateInfoImagesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* รายการรูปแต่ละชิ้น */
+.updateInfoImageItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 140px;
+}
+
+/* รูปภาพตัวอย่าง */
+.updateInfoImage {
+  max-width: 140px;
+  height: auto;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* คำอธิบายรูปให้อยู่ด้านล่างและชิดซ้าย */
+.updateInfoImageDesc {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: #333;
+  text-align: left;
+}
+
+.uploadedImage,
+.previewImage,
+.reviewPopupImage {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin: 4px;
+}
+
+.autoExpandTextarea {
+	resize: none;        /* ปิดการปรับขนาดด้วยมือ */
+	overflow: hidden;    /* ซ่อน scrollbar ภายใน */
+	min-height: 40px;
+	line-height: 1.3;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	box-sizing: border-box;
+}
+
+/* ปรับให้ description input/textarea ดูสอดคล้องกัน */
+.descriptionInput {
+	/* ...existing declarations may be present... */
+	/* Ensure textarea inherits full width */
+	width: 100%;
+}
+
+.skeletonWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f9f9f9;
+}
+
+.skeletonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.skeletonHeader {
+  width: 60%;
+  height: 24px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+.skeletonRow {
+  width: 100%;
+  height: 16px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-color: #e0e0e0;
+  }
+  50% {
+    background-color: #f0f0f0;
+  }
+  100% {
+    background-color: #e0e0e0;
+  }
+}
+
+/* ========== EXTRACTED INLINE STYLES ========== */
+
+/* Loading overlay */
+.loadingOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.65);
+  z-index: 9999;
+  pointer-events: auto;
+}
+.loadingContent {
+  pointer-events: auto;
+}
+.loadingBox {
+  padding: 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* Top cards wrapper (Customer + Contact) */
+.topCardsWrapper {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+}
+.topCardsGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  align-content: stretch;
+}
+
+/* Customer card */
+.customerCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+.customerCardTitle {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Contact card */
+.contactCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+.contactCardTitle {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Detail rows (used by Customer/Contact cards) */
+.detailRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.detailRowLabel {
+  width: 140px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.detailRowValue {
+  flex: 1;
+  white-space: pre-wrap;
+}
+
+/* Case Details card (below Customer/Contact) */
+.caseDetailsCard {
+  padding: 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  width: 100%;
+  max-width: 100%;
+  margin: 8px 0 16px 0;
+  align-self: stretch;
+}
+.caseDetailsRows {
+  display: flex;
+  flex-direction: column;
+}
+.caseDetailsRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+  width: 100%;
+}
+.caseDetailsLabel {
+  width: 140px;
+  font-weight: 700;
+  color: #111;
+  font-size: 16px;
+  text-align: left;
+  flex-shrink: 0;
+  font-family: "Times New Roman", serif;
+}
+.caseDetailsValue {
+  flex: 1;
+  white-space: pre-wrap;
+  color: #111;
+  line-height: 1.45;
+  word-break: break-word;
+  font-family: "Times New Roman", serif;
+  font-size: 16px;
+}
+
+/* Details container (wrapper for Case Details heading + card) */
+.detailsContainer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+}
+.detailsInner {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Image gallery wrapper (used by Update Case Information inputs) */
+.imageGalleryWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+.imageBatchContainer {
+  margin-bottom: 12px;
+  text-align: center;
+  max-width: 520px;
+}
+.imageBatchGrid {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.imageThumbnail {
+  cursor: pointer;
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.imageDescription {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 520px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+
+/* Server images wrapper */
+.serverImagesWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+/* Wide image gallery (used by RenderUpdateContent in approve mode) */
+.imageGalleryWrapperWide {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.imageGridWide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.imageGroupWide {
+  text-align: center;
+  max-width: 520px;
+}
+.imageBatchGridWide {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.imageLargeThumb {
+  cursor: pointer;
+  max-width: 300px;
+  height: auto;
+  border-radius: 4px;
+}
+.imageDescriptionWide {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 600px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-top: 8px;
+}
+
+/* Review popup */
+.reviewPopupCard {
+  width: min(920px, 96%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  position: relative;
+}
+.reviewPopupClose {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+.reviewPopupTitle {
+  text-align: center;
+  margin: 4px 0 16px;
+}
+.reviewPopupGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.reviewPopupField {
+  padding: 8px 4px;
+}
+.reviewPopupFieldRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.reviewPopupFieldLabel {
+  font-weight: 700;
+  width: 160px;
+  flex-shrink: 0;
+}
+.reviewPopupFieldValue {
+  white-space: pre-wrap;
+  color: #222;
+  line-height: 1.5;
+}
+.reviewPopupImagesWrapper {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+.reviewPopupImagesInner {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.reviewPopupImageGroup {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.reviewPopupImageGrid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.reviewPopupImageThumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.reviewPopupImageDesc {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+.reviewPopupLocalBatches {
+  margin-top: 12px;
+}
+.reviewPopupLocalBatch {
+  margin-bottom: 10px;
+  text-align: center;
+}
+.reviewPopupLocalBatchGrid {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.reviewPopupLocalBatchThumb {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.reviewPopupLocalBatchDesc {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin: 8px auto 0;
+}
+.reviewPopupActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.reviewPopupEditBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #cfd8dc;
+  background: #fff;
+  color: #263238;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.reviewPopupConfirmBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #2e7d32;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(46,125,50,0.18);
+}
+
+/* Preview overlay */
+.previewOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  z-index: 9999;
+  padding: 20px;
+}
+.previewContainer {
+  position: relative;
+  max-width: 95%;
+  max-height: 95%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.previewCloseBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10001;
+}
+.previewImage {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  background: #fff;
+}
+
+/* Add missing classes for remaining inline styles */
+
+/* Remove image button in upload preview */
+.removeImageButton {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+/* Image caption in preview */
+.imageCaption {
+  max-width: 150px;
+  font-size: 12px;
+  margin-top: 6px;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* Error not found display */
+.errorNotFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+  color: #d32f2f;
+}
+
+.errorNotFoundSub {
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.debugCaseId {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #444;
+  font-family: monospace;
+}
+
+/* Error text banner */
+.errorText {
+  padding: 12px;
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Review popup - full extraction (replace all inline styles) */
+.reviewPopupCardInline {
+  width: min(920px, 96%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.reviewPopupCloseInline {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.reviewPopupTitleInline {
+  text-align: center;
+  margin: 4px 0 16px;
+}
+
+.reviewPopupGridInline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.reviewPopupFieldInline {
+  padding: 8px 4px;
+}
+
+.reviewPopupFieldRowInline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.reviewPopupFieldLabelInline {
+  font-weight: 700;
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.reviewPopupFieldValueInline {
+  white-space: pre-wrap;
+  color: #222;
+  line-height: 1.5;
+}
+
+.reviewPopupImagesWrapperInline {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.reviewPopupImagesInnerInline {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviewPopupImageGroupInline {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.reviewPopupImageGridInline {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.reviewPopupImageThumbInline {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reviewPopupImageDescInline {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+
+.reviewPopupLocalBatchesInline {
+  margin-top: 12px;
+}
+
+.reviewPopupLocalBatchInline {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.reviewPopupLocalBatchGridInline {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.reviewPopupLocalBatchThumbInline {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.reviewPopupLocalBatchDescInline {
+  font-family: "Times New Roman", serif;
+  color: #222;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+  word-break: break-word;
+  white-space: pre-wrap;
+  margin: 8px auto 0;
+}
+
+.reviewPopupActionsInline {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.reviewPopupEditBtnInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #cfd8dc;
+  background: #fff;
+  color: #263238;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.reviewPopupConfirmBtnInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #2e7d32;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(46,125,50,0.18);
+}
+
+/* Debug styles for approve mode */
+.debugInfo {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #444;
+}
+
+.debugPre {
+  white-space: pre-wrap;
+  font-family: monospace;
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* Image item in popup with position relative for remove button */
+.imageItemRelative {
+  position: relative;
+  display: inline-block;
+}
+
+/* Detail item styles for RenderUpdateContent */
+.detailItem {
+  margin-bottom: 15px;
+}
+
+.detailLabel {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.detailValue {
+  color: #333;
+}
+
+/* Hidden file input (for upload trigger) */
+.hiddenFileInput {
+  display: none;
+}
